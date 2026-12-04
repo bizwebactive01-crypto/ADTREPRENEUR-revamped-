@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join the pilot · ADTREPRENEUR</title>
+<meta name="description" content="Tell ADTREPRENEUR about your business. About three minutes. Be seen. Stay real.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]:not([hidden=until-found i]){display:none!important}
+
+/* Layout: split screen. A vivid brand panel (identity + live progress) sits beside a clean form card; on phones the panel becomes a compact top band. */
+:root{
+  --paper:#F4F2EC; --card:#FFFFFF; --ink:#0D0D0D; --muted:#4A4A44; --line:#D8D4C8;
+  --cobalt:#0D0D0D; --cobalt-soft:#EAF5C0; --btn-bg:#0D0D0D; --btn-fg:#F4F2EC; --sun:#C8F23C;
+  --mint:#C8F23C; --mint-soft:#EAF5C0;
+  --panel-bg:#0D0D0D; --panel-fg:#F4F2EC; --panel-muted:#BDBAB0; --on-bright:#0D0D0D;
+  --danger:#B3123F; --danger-soft:#FFE6EE; --focus:rgba(13,13,13,.28);
+  --q-w:#0D0D0D; --q-t:#6B6A63; --pip:#0D0D0D;
+  --f-display:'Sora','Trebuchet MS',system-ui,sans-serif;
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121210; --card:#1B1B18; --ink:#F4F2EC; --muted:#B9B6AC; --line:#34342E;
+    --cobalt:#C8F23C; --cobalt-soft:#242C0E; --btn-bg:#C8F23C; --btn-fg:#0D0D0D; --sun:#C8F23C;
+    --mint:#C8F23C; --mint-soft:#242C0E;
+    --panel-bg:#000000; --panel-fg:#F4F2EC; --panel-muted:#BDBAB0; --on-bright:#0D0D0D;
+    --danger:#FF8AA6; --danger-soft:#3A1526; --focus:rgba(200,242,60,.45);
+    --q-w:#F4F2EC; --q-t:#8A877C; --pip:#C8F23C;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--f-body); font-size:16px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:minmax(0,1fr);min-height:100vh}
+@media (min-width:900px){
+  .shell{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+}
+
+/* ---------- brand panel ---------- */
+.panel{background:var(--panel-bg);color:var(--panel-fg);position:relative;overflow:hidden}
+.net{position:absolute;right:-24px;bottom:-16px;width:min(440px,92%);height:auto;color:var(--panel-fg);opacity:.14;pointer-events:none}
+.net path{fill:none;stroke:currentColor;stroke-width:1.5}
+.net circle{fill:currentColor}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.panel-in{
+  position:relative;z-index:1;
+  padding-block:28px 32px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:22px;
+}
+@media (min-width:900px){
+  .panel{position:sticky;top:0;height:100vh;align-self:start}
+  .panel-in{
+    height:100%;justify-content:space-between;padding-block:48px;
+    padding-left:max(48px,env(safe-area-inset-left,0px));
+    padding-right:max(48px,env(safe-area-inset-right,0px));
+  }
+}
+.logo{display:inline-flex;align-items:center;font-family:var(--f-display);font-weight:800;letter-spacing:.01em;line-height:1;font-size:1.9rem;color:inherit}
+.logo svg{height:1.25em;width:1.28em;margin-right:.3em;overflow:visible;display:block}
+.w-ln{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.w-nd{fill:currentColor}
+.w-hi{fill:var(--sun)}
+.org{margin-top:12px;font-size:.88rem;color:var(--panel-muted);font-weight:500}
+.tagline{margin-top:18px;font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.panel h1{
+  font-family:var(--f-display);font-weight:800;line-height:1.12;letter-spacing:-.02em;
+  font-size:clamp(1.9rem,5.6vw,2.9rem);text-wrap:balance;
+}
+.panel h1 em{
+  font-style:normal;background:var(--sun);color:#0D0D0D;padding:0 .12em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.lede{margin-top:14px;max-width:34ch;color:var(--panel-muted);font-size:1.02rem}
+.progress{display:flex;flex-direction:column;gap:10px}
+.progress-label{font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--panel-muted);display:flex;justify-content:space-between;gap:12px}
+.progress-label b{color:var(--panel-fg);font-variant-numeric:tabular-nums}
+.segs{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.segs i{height:8px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .25s}
+.segs i.on{background:var(--mint)}
+@media (max-width:899px){
+  .panel-in{gap:16px}
+  .lede{max-width:none}
+  .logo{font-size:1.6rem}
+}
+
+/* ---------- form side ---------- */
+.main-in{
+  padding-block:28px 56px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  max-width:760px;margin-inline:auto;width:100%;
+  display:flex;flex-direction:column;gap:20px;
+}
+@media (min-width:900px){
+  .main-in{
+    padding-block:48px 64px;
+    padding-left:max(48px,env(safe-area-inset-left,0px));
+    padding-right:max(48px,env(safe-area-inset-right,0px));
+  }
+}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{
+  text-decoration:none;font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:99px;
+  border:1px solid var(--line);color:var(--muted);background:var(--card);
+}
+.nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(20px,4vw,34px);
+  box-shadow:0 1px 0 rgba(15,18,38,.04),0 18px 40px -24px rgba(13,13,13,.25);
+}
+form{display:flex;flex-direction:column;gap:26px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field>label,.field>.legend{
+  font-weight:600;font-size:.98rem;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+}
+.tag{
+  font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:2px 8px;border-radius:99px;background:var(--cobalt-soft);color:var(--cobalt);font-weight:500;
+}
+.hint{font-size:.86rem;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{
+  width:100%;min-width:0;background:var(--paper);border:1.5px solid var(--line);
+  border-radius:14px;padding:13px 14px;min-height:50px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+textarea{min-height:112px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);box-shadow:0 0 0 4px var(--focus);background:var(--card)}
+input.mono{font-family:var(--f-mono);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+input.mono::placeholder{text-transform:none;letter-spacing:0;font-family:var(--f-body);font-weight:400}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:var(--danger)}
+.err{display:none;color:var(--danger);font-size:.86rem;font-weight:500}
+.field.bad .err{display:block}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border:1.5px solid var(--line);background:var(--paper);border-radius:99px;
+  padding:8px 14px;font-size:.9rem;font-weight:500;cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s,transform .1s;
+}
+.chip:hover{border-color:var(--cobalt)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:#C8F23C;border-color:var(--cobalt);color:#0D0D0D}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.choices{grid-template-columns:minmax(0,1fr)}}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.choice .face{
+  display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:16px;
+  padding:14px;background:var(--paper);height:100%;transition:border-color .15s,background .15s;
+}
+.dot{
+  width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:1px;
+  display:grid;place-items:center;transition:border-color .15s,background .15s;
+}
+.dot::after{content:"";width:10px;height:10px;border-radius:50%;background:transparent;transition:background .15s}
+.face b{display:block;font-weight:600}
+.face span.sub{display:block;font-size:.86rem;color:var(--muted)}
+.choice input:checked+.face{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.choice input:checked+.face .dot{border-color:var(--cobalt)}
+.choice input:checked+.face .dot::after{background:var(--cobalt)}
+.choice input:focus-visible+.face{outline:3px solid var(--focus);outline-offset:2px}
+
+.actions{display:flex;flex-direction:column;gap:10px}
+.btn{
+  border:0;border-radius:14px;min-height:54px;padding:14px 22px;font-weight:700;font-size:1.02rem;cursor:pointer;
+  background:var(--btn-bg);color:var(--btn-fg);
+  transition:transform .1s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);min-height:48px}
+.fine{font-size:.82rem;color:var(--muted)}
+.banner-err{display:none;background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:10px 14px;font-weight:500;font-size:.9rem}
+.banner-err.show{display:block}
+
+/* ---------- done ---------- */
+.done h2{font-family:var(--f-display);font-weight:800;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
+.done h2:focus{outline:none}
+.done p.lead{margin-top:10px;color:var(--muted)}
+.status{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--mint-soft);font-weight:500}
+.status.warn{background:var(--cobalt-soft)}
+.status .pip{width:12px;height:12px;border-radius:50%;background:var(--pip);flex:none;margin-top:6px}
+.status.warn .pip{background:var(--cobalt)}
+.summary{margin:20px 0 0;display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
+.summary dt,.summary dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+.summary dt{color:var(--muted);font-size:.86rem;font-weight:600;padding-right:12px}
+.summary dd{overflow-wrap:anywhere}
+@media (max-width:520px){
+  .summary{grid-template-columns:minmax(0,1fr)}
+  .summary dt{border-bottom:0;padding-bottom:0}
+}
+.copybox{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.copybox textarea{font-family:var(--f-mono);font-size:.82rem;min-height:170px}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.row-actions .btn{min-height:48px}
+.sendbox{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.btn.wa{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+.btn.wa.alt{background:transparent;border:1.5px solid var(--line);color:var(--ink);min-height:48px}
+
+/* ---------- responses ---------- */
+.resp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.resp-head h2{font-family:var(--f-display);font-weight:800;font-size:1.7rem;letter-spacing:-.01em}
+.resp-head p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:980px;font-size:.9rem}
+th{
+  text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding:11px 14px;background:var(--paper);border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+tr:last-child td{border-bottom:0}
+td.cac{font-family:var(--f-mono);font-size:.82rem;white-space:nowrap}
+td.when{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pill.yes{background:var(--mint-soft);color:var(--ink)}
+.pill.no{background:var(--cobalt-soft);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tags span{font-size:.72rem;padding:2px 8px;border-radius:99px;background:var(--cobalt-soft);color:var(--cobalt);font-weight:600}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-family:var(--f-display);font-size:1.15rem;margin-bottom:4px}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:12px;font-weight:600;font-size:.9rem;
+  max-width:calc(100% - 32px);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.toast.show{opacity:1}
+.adder{margin-top:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.adder summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none}
+.adder summary::-webkit-details-marker{display:none}
+.adder summary::before{content:"+";display:inline-block;width:1.3em;font-weight:700}
+.adder[open] summary::before{content:"\2013"}
+.adder-body{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.adder-body .btn{min-height:48px;align-self:flex-start}
+.adder-body textarea{min-height:150px;font-family:var(--f-mono);font-size:.82rem}
+.adder-label{font-weight:600}
+.rm{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.rm:hover{color:var(--ink)}
+.rm.armed{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+tr.detail td{background:var(--paper)}
+.detail-in{position:sticky;left:0;max-width:min(680px,calc(100vw - 96px))}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 24px;margin:0}
+.detail-grid dt{font-size:.76rem;color:var(--muted);font-weight:600}
+.detail-grid dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+/* ---------- SWOT ---------- */
+.swot-pick{margin:18px 0}
+details.facts{border:1px solid var(--line);border-radius:14px;background:var(--paper);margin-bottom:18px}
+details.facts summary{cursor:pointer;padding:13px 16px;font-weight:600;list-style:none}
+details.facts summary::-webkit-details-marker{display:none}
+details.facts summary::before{content:"+";display:inline-block;width:1.3em;font-weight:700}
+details.facts[open] summary::before{content:"\2013"}
+.facts-grid{margin:0;padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 22px}
+.facts-grid dt{font-size:.76rem;color:var(--muted);font-weight:600}
+.facts-grid dd{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.swot-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.swot-actions .btn{min-height:48px}
+.swot-actions .fine{flex:1 1 220px}
+.swot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 22px}
+@media (max-width:620px){.swot-grid{grid-template-columns:minmax(0,1fr)}}
+.quad{border:1px solid var(--line);border-top:5px solid var(--qc);border-radius:14px;padding:14px;background:var(--card);display:flex;flex-direction:column;gap:10px;min-width:0}
+.quad.q-s{--qc:var(--mint)}
+.quad.q-w{--qc:var(--q-w)}
+.quad.q-o{--qc:var(--sun)}
+.quad.q-t{--qc:var(--q-t)}
+.quad h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:1.02rem}
+.quad p.fine{margin:-6px 0 0}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.items li{display:flex;gap:4px;align-items:flex-start}
+.items textarea{min-height:58px;padding:9px 10px;font-size:.9rem;line-height:1.4;resize:vertical}
+.x{flex:none;border:0;background:transparent;color:var(--muted);font-size:1.4rem;line-height:1;padding:8px 9px;cursor:pointer;border-radius:8px}
+.x:hover{color:var(--ink)}
+.add{align-self:flex-start;border:1.5px dashed var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:600;font-size:.86rem;cursor:pointer}
+.add:hover{border-color:var(--cobalt)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+.logo-link{color:inherit;text-decoration:none;display:inline-block}
+noscript p{margin:0;padding:14px 16px;background:#FFE6EE;color:#B3123F;font-weight:600}
+
+</style>
+</head>
+<body>
+<noscript><p>This form needs JavaScript. You can also message us on WhatsApp: +234 706 333 2167.</p></noscript>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="w-mark" viewBox="230 130 820 800"><path class="w-nd" fill-rule="evenodd" d="M640 175 L1015 893 L265 893 Z M640 420 L797 762 L711 762 L711 895 L571 895 L571 762 L484 762 Z"/><circle class="w-hi" cx="860" cy="301" r="60"/></symbol></svg>
+<div class="shell">
+  <aside class="panel">
+    <svg class="net" viewBox="0 0 420 300" aria-hidden="true"><path d="M30 240L110 170L190 230L260 120L340 190L390 60M260 120L310 40L390 60M110 170L60 90L150 60L260 120M190 230L340 190"/><circle cx="30" cy="240" r="4"/><circle cx="110" cy="170" r="4"/><circle cx="190" cy="230" r="4"/><circle cx="260" cy="120" r="4"/><circle cx="340" cy="190" r="4"/><circle cx="390" cy="60" r="4"/><circle cx="310" cy="40" r="4"/><circle cx="150" cy="60" r="4"/><circle cx="60" cy="90" r="4"/></svg>
+    <div class="panel-in">
+      <div>
+        <a class="logo-link" href="/" aria-label="ADTREPRENEUR home"><div class="logo"><svg viewBox="230 130 820 800" aria-hidden="true"><use href="#w-mark"/></svg><span aria-hidden="true">ADTREPRENEUR</span></div></a>
+        <div class="org">Where young businesses connect and grow.</div>
+      </div>
+      <div>
+        <h1>Tell us about <em>your business.</em></h1>
+        <p class="lede">A few quick questions, about three minutes. Your CAC number is optional.</p>
+        <p class="tagline">Be seen. Stay real.</p>
+      </div>
+      <div class="progress" aria-live="polite">
+        <div class="progress-label"><span>Required answers</span><span><b id="progNum">0</b> of 9</span></div>
+        <div class="segs" id="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="main-in">
+      <nav class="nav" id="nav" hidden aria-label="Views">
+        <a href="#form" id="navForm">Client form</a>
+        <a href="#responses" id="navResp">Responses</a>
+        <a href="#swot" id="navSwot">SWOT analysis</a>
+      </nav>
+
+      <div id="formView">
+        <section class="card" id="formCard">
+          <form id="intake" novalidate>
+            <div class="field" id="g-proprietor">
+              <label for="f-proprietor">Proprietor's name</label>
+              <input type="text" id="f-proprietor" name="proprietor" autocomplete="name" placeholder="e.g. Amaka Okafor" maxlength="80" aria-describedby="e-proprietor">
+              <div class="err" id="e-proprietor">Enter the proprietor's full name.</div>
+            </div>
+
+            <div class="field" id="g-whatsapp">
+              <label for="f-whatsapp">WhatsApp number</label>
+              <input type="text" id="f-whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="e.g. 0803 123 4567" maxlength="20" aria-describedby="e-whatsapp">
+              <div class="err" id="e-whatsapp">Enter a WhatsApp number with 10 to 15 digits.</div>
+            </div>
+
+            <div class="field" id="g-email">
+              <label for="f-email">Email <span class="tag">Optional</span></label>
+              <input type="text" id="f-email" name="email" inputmode="email" autocomplete="email" placeholder="e.g. amaka@example.com" maxlength="120" aria-describedby="e-email">
+              <div class="err" id="e-email">Enter a valid email, like name@example.com.</div>
+            </div>
+
+            <div class="field" id="g-business">
+              <label for="f-business">Business name</label>
+              <input type="text" id="f-business" name="business" autocomplete="organization" placeholder="e.g. Amaka Fabrics & Co." maxlength="100" aria-describedby="e-business">
+              <div class="err" id="e-business">Enter the name your business trades under.</div>
+            </div>
+
+            <div class="field" id="g-cac">
+              <label for="f-cac">CAC registration number <span class="tag">Optional</span></label>
+              <input type="text" class="mono" id="f-cac" name="cac" placeholder="RC 1234567 or BN 1234567" maxlength="24" autocomplete="off" aria-describedby="h-cac e-cac">
+              <div class="hint" id="h-cac">Leave this blank if the business is not registered yet.</div>
+              <div class="err" id="e-cac">Use letters and numbers only, like RC 1234567.</div>
+            </div>
+
+            <div class="field" id="g-offering">
+              <label for="f-offering">What do you sell or do?</label>
+              <textarea id="f-offering" name="offering" maxlength="500" placeholder="e.g. I make ankara bags and sell them to students and office workers." aria-describedby="e-offering"></textarea>
+              <div class="err" id="e-offering">Say what you sell or do in a few words.</div>
+            </div>
+
+            <div class="field" id="g-stage">
+              <span class="legend" id="lg-stage">Which stage are you at?</span>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-stage" aria-describedby="e-stage">
+                <label class="choice">
+                  <input type="radio" name="stage" id="s-student" value="Student entrepreneur">
+                  <span class="face"><span class="dot"></span><span><b>Student entrepreneur</b></span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" id="s-launched" value="Just launched">
+                  <span class="face"><span class="dot"></span><span><b>Just launched</b></span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" id="s-running" value="Running 6+ months">
+                  <span class="face"><span class="dot"></span><span><b>Running 6+ months</b></span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="stage" id="s-idea" value="Still an idea">
+                  <span class="face"><span class="dot"></span><span><b>Still an idea</b></span></span>
+                </label>
+              </div>
+              <div class="err" id="e-stage">Choose the stage that fits you best.</div>
+            </div>
+
+            <div class="field" id="g-location">
+              <label for="f-location">State and city</label>
+              <input type="text" id="f-location" name="location" autocomplete="off" placeholder="e.g. Edo, Benin City" maxlength="80" aria-describedby="e-location">
+              <div class="err" id="e-location">Enter your state and city, like Edo, Benin City.</div>
+            </div>
+
+            <div class="field" id="g-duration">
+              <label for="f-duration">How long has the business been running?</label>
+              <div class="duo">
+                <input type="number" id="f-duration" name="duration" inputmode="numeric" min="0" max="999" step="1" placeholder="e.g. 3" aria-describedby="e-duration">
+                <select id="f-unit" name="unit" aria-label="Unit of time">
+                  <option value="years">Years</option>
+                  <option value="months">Months</option>
+                </select>
+              </div>
+              <div class="err" id="e-duration">Enter a whole number, 0 or more.</div>
+            </div>
+
+            <div class="field" id="g-channels">
+              <span class="legend" id="lg-channels">Where do customers find you now? <span class="tag">Optional</span></span>
+              <div class="chips" id="chips2" role="group" aria-labelledby="lg-channels"></div>
+              <input type="text" id="f-channels-other" hidden maxlength="80" placeholder="Where else do customers find you?" aria-label="Other place customers find you">
+            </div>
+
+            <div class="field" id="g-challenges">
+              <span class="legend" id="lg-challenges">What are your biggest challenges?</span>
+              <div class="chips" id="chips" role="group" aria-labelledby="lg-challenges"></div>
+              <label for="f-challenges" class="hint" style="font-weight:500">Tap any that apply, then tell us more in your own words.</label>
+              <textarea id="f-challenges" name="challenges" maxlength="800" placeholder="e.g. Customers find us by word of mouth only, and I can't afford to run ads yet." aria-describedby="e-challenges"></textarea>
+              <div class="err" id="e-challenges">Pick at least one challenge or describe it in a few words.</div>
+            </div>
+
+            <div class="field" id="g-wants">
+              <label for="f-wants">What would you like from Adtrepreneur? <span class="tag">Optional</span></label>
+              <textarea id="f-wants" name="wants" maxlength="600" placeholder="e.g. Help getting seen online, a feature on your page, training."></textarea>
+            </div>
+
+            <div class="field" id="g-social">
+              <label for="f-social">Is your business on social media? Paste your link or handle <span class="tag">Optional</span></label>
+              <input type="text" id="f-social" name="social" autocomplete="off" placeholder="e.g. @amakafabrics or a link" maxlength="200">
+            </div>
+
+            <div class="field" id="g-heard">
+              <label for="f-heard">How did you hear about us? <span class="tag">Optional</span></label>
+              <input type="text" id="f-heard" name="heard" autocomplete="off" placeholder="e.g. a friend, Instagram, a campus event" maxlength="150">
+            </div>
+
+            <div class="field" id="g-consent">
+              <span class="legend" id="lg-consent">Do you consent to ADTREPRENEUR publicizing your business?</span>
+              <div class="choices" role="radiogroup" aria-labelledby="lg-consent" aria-describedby="e-consent">
+                <label class="choice">
+                  <input type="radio" name="consent" id="c-yes" value="yes">
+                  <span class="face"><span class="dot"></span><span><b>Yes</b><span class="sub">You may publicize my business.</span></span></span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="consent" id="c-no" value="no">
+                  <span class="face"><span class="dot"></span><span><b>No</b><span class="sub">Please keep my business private.</span></span></span>
+                </label>
+              </div>
+              <div class="err" id="e-consent">Choose Yes or No.</div>
+            </div>
+
+            <div class="actions">
+              <div class="banner-err" id="formBanner" role="alert">Some answers need fixing. They are marked above.</div>
+              <button type="submit" class="btn" id="submitBtn">Submit to ADTREPRENEUR</button>
+              <p class="fine">When you submit, WhatsApp opens with your answers ready to send to the ADTREPRENEUR team.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="card done" id="doneCard" hidden>
+          <h2 id="doneTitle" tabindex="-1">Thank you.</h2>
+          <p class="lead" id="doneLead"></p>
+          <div class="status" id="doneStatus"><span class="pip"></span><span id="doneStatusText"></span></div>
+          <dl class="summary" id="summary"></dl>
+          <div class="sendbox" id="sendBox" hidden>
+            <a class="btn wa" id="wa1" href="#" target="_blank" rel="noopener">Send on WhatsApp to 0814 592 9196</a>
+            <p class="fine">WhatsApp opens with your answers ready to go. Press Send there to finish.</p>
+          </div>
+          <div class="copybox" id="copyBox" hidden>
+            <p class="fine">No WhatsApp? Copy your answers and send them to 0814 592 9196.</p>
+            <textarea id="copyText" readonly aria-label="Your answers as text"></textarea>
+            <button type="button" class="btn ghost" id="copyBtn">Copy my answers</button>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn ghost" id="againBtn">Add another business</button>
+          </div>
+        </section>
+      </div>
+
+      <div id="respView" hidden>
+        <section class="card">
+          <div class="resp-head">
+            <div>
+              <h2>Client responses</h2>
+              <p id="respSummary">Loading responses…</p>
+            </div>
+            <button type="button" class="btn ghost" id="csvBtn" hidden>Export CSV</button>
+          </div>
+          <details class="adder" id="adder">
+            <summary>Add a client's answers from WhatsApp</summary>
+            <div class="adder-body">
+              <p class="fine">Copy the message a client sent you on WhatsApp and paste it here. Each answer is read and added to this table.</p>
+              <label for="pasteBox" class="fine adder-label">Pasted message</label>
+              <textarea id="pasteBox" maxlength="3000" placeholder="ADTREPRENEUR client form&#10;Proprietor's name: …"></textarea>
+              <div class="banner-err" id="pasteErr" role="alert"></div>
+              <button type="button" class="btn" id="pasteBtn">Add to responses</button>
+            </div>
+          </details>
+          <div class="filters" id="filters" role="group" aria-label="Filter by publicity consent"></div>
+          <div class="tablewrap" id="tableWrap">
+            <div class="empty" id="respEmpty"><b>No responses yet</b>Add the answers clients send on WhatsApp using the box above.</div>
+          </div>
+        </section>
+      </div>
+      <div id="swotView" hidden>
+        <section class="card">
+          <div class="resp-head">
+            <div>
+              <h2>SWOT analysis</h2>
+              <p>Pick a client. Their form answers fill in the facts below.</p>
+            </div>
+          </div>
+
+          <div class="field swot-pick">
+            <label for="swotClient">Client</label>
+            <select id="swotClient"></select>
+          </div>
+
+          <div id="swotBody" hidden>
+            <details class="facts" open>
+              <summary>From the client form</summary>
+              <dl class="facts-grid" id="swotFacts"></dl>
+            </details>
+
+            <div class="field">
+              <label for="swotExtra">Extra information <span class="tag">Optional</span></label>
+              <textarea id="swotExtra" maxlength="3000" placeholder="Anything the form didn't ask: competitors nearby, prices and margins, team size, supplier problems, what you learned on a call."></textarea>
+            </div>
+
+            <div class="swot-actions">
+              <button type="button" class="btn" id="swotDraft" hidden>Draft with Claude</button>
+              <button type="button" class="btn ghost" id="swotStop" hidden>Stop</button>
+              <button type="button" class="btn ghost" id="swotUndo" hidden>Undo draft</button>
+              <span class="fine" id="swotStatus" role="status" aria-live="polite"></span>
+            </div>
+
+            <div class="swot-grid" id="swotGrid"></div>
+
+            <div class="field">
+              <label for="swotSummary">Focus first <span class="tag">Optional</span></label>
+              <textarea id="swotSummary" maxlength="300" placeholder="One sentence on what this client should tackle first."></textarea>
+            </div>
+
+            <div class="swot-actions">
+              <button type="button" class="btn" id="swotPdf">Download PDF</button>
+              <button type="button" class="btn ghost" id="swotSave">Save</button>
+              <span class="fine" id="swotSaved" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var DRAFT_KEY = 'adtrepreneur_client_form_draft';
+  var CHALLENGES = ['Funding','Finding customers','Marketing & visibility','Pricing','Hiring & team','Operations','Record keeping','Power & logistics','Registration & compliance'];
+
+  var STAGES = ['Student entrepreneur','Just launched','Running 6+ months','Still an idea'];
+  var CHANNELS = ['Instagram','WhatsApp','TikTok','Facebook','Walk-ins','Word of mouth','Other'];
+
+  var selected = [];
+  var channels = [];
+  var db = null, user = null, uid = null, isAdmin = false;
+  var rows = [], filter = 'all', respSub = null, respLoaded = false;
+  var lastEntry = null;
+  var sampleNS = null, pendingClient = null;
+
+  /* ---------- chips ---------- */
+  var chipsEl = $('chips');
+  CHALLENGES.forEach(function(label){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = label;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){
+      var i = selected.indexOf(label);
+      if (i >= 0) selected.splice(i,1); else selected.push(label);
+      b.setAttribute('aria-pressed', i >= 0 ? 'false' : 'true');
+      onChange();
+    });
+    chipsEl.appendChild(b);
+  });
+  function syncChips(){
+    Array.prototype.forEach.call(chipsEl.children, function(b){
+      b.setAttribute('aria-pressed', selected.indexOf(b.textContent) >= 0 ? 'true' : 'false');
+    });
+  }
+
+  var chans = $('chips2'), otherInput = $('f-channels-other');
+  CHANNELS.forEach(function(label){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = label;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click', function(){
+      var i = channels.indexOf(label);
+      if (i >= 0) channels.splice(i,1); else channels.push(label);
+      syncChannels();
+      onChange();
+    });
+    chans.appendChild(b);
+  });
+  function syncChannels(){
+    Array.prototype.forEach.call(chans.children, function(b){
+      b.setAttribute('aria-pressed', channels.indexOf(b.textContent) >= 0 ? 'true' : 'false');
+    });
+    otherInput.hidden = channels.indexOf('Other') < 0;
+  }
+
+  /* ---------- reading + validating ---------- */
+  function val(id){ return $(id).value.trim(); }
+  function consentVal(){
+    var c = document.querySelector('input[name="consent"]:checked');
+    return c ? c.value : '';
+  }
+  function stageVal(){
+    var c = document.querySelector('input[name="stage"]:checked');
+    return c ? c.value : '';
+  }
+  function validPhone(v){
+    var digits = v.replace(/\D/g, '');
+    return /^\+?[\d\s\-()]+$/.test(v) && digits.length >= 10 && digits.length <= 15;
+  }
+  function checks(){
+    var dur = $('f-duration').value.trim();
+    var cac = val('f-cac');
+    var email = val('f-email');
+    return {
+      proprietor: val('f-proprietor').length >= 2,
+      whatsapp: validPhone(val('f-whatsapp')),
+      email: email === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email),
+      business: val('f-business').length >= 2,
+      cac: cac === '' || /^[A-Za-z0-9][A-Za-z0-9 \-\/]{2,23}$/.test(cac),
+      offering: val('f-offering').length >= 3,
+      stage: stageVal() !== '',
+      location: val('f-location').length >= 2,
+      duration: /^\d{1,3}$/.test(dur),
+      challenges: selected.length > 0 || val('f-challenges').length >= 3,
+      consent: consentVal() !== ''
+    };
+  }
+  var REQUIRED = ['proprietor','whatsapp','business','offering','stage','location','duration','challenges','consent'];
+
+  function updateProgress(){
+    var c = checks(), n = 0;
+    REQUIRED.forEach(function(k){ if (c[k]) n++; });
+    $('progNum').textContent = String(n);
+    Array.prototype.forEach.call($('segs').children, function(s, i){
+      s.className = i < n ? 'on' : '';
+    });
+  }
+  function clearErrorsFor(c){
+    Object.keys(c).forEach(function(k){
+      if (c[k]) $('g-' + k).classList.remove('bad');
+    });
+  }
+  function onChange(){
+    var c = checks();
+    clearErrorsFor(c);
+    updateProgress();
+    saveDraft();
+    var anyBad = document.querySelector('.field.bad');
+    if (!anyBad) $('formBanner').classList.remove('show');
+  }
+
+  /* ---------- draft (per-viewer convenience only) ---------- */
+  function saveDraft(){
+    try{
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        p: $('f-proprietor').value, b: $('f-business').value, c: $('f-cac').value,
+        d: $('f-duration').value, u: $('f-unit').value, t: selected, x: $('f-challenges').value, k: consentVal(),
+        wa: $('f-whatsapp').value, em: $('f-email').value, of: $('f-offering').value, st: stageVal(),
+        lo: $('f-location').value, cn: channels, co: $('f-channels-other').value,
+        wn: $('f-wants').value, sm: $('f-social').value, hd: $('f-heard').value
+      }));
+    }catch(e){}
+  }
+  function clearDraft(){ try{ localStorage.removeItem(DRAFT_KEY); }catch(e){} }
+  function loadDraft(){
+    try{
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      $('f-proprietor').value = d.p || ''; $('f-business').value = d.b || '';
+      $('f-cac').value = d.c || ''; $('f-duration').value = d.d || '';
+      if (d.u === 'months' || d.u === 'years') $('f-unit').value = d.u;
+      $('f-challenges').value = d.x || '';
+      selected = Array.isArray(d.t) ? d.t.filter(function(t){ return CHALLENGES.indexOf(t) >= 0; }) : [];
+      if (d.k === 'yes') $('c-yes').checked = true;
+      if (d.k === 'no') $('c-no').checked = true;
+      $('f-whatsapp').value = d.wa || ''; $('f-email').value = d.em || '';
+      $('f-offering').value = d.of || ''; $('f-location').value = d.lo || '';
+      $('f-channels-other').value = d.co || ''; $('f-wants').value = d.wn || '';
+      $('f-social').value = d.sm || ''; $('f-heard').value = d.hd || '';
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="stage"]'), function(r){
+        if (r.value === d.st) r.checked = true;
+      });
+      channels = Array.isArray(d.cn) ? d.cn.filter(function(c){ return CHANNELS.indexOf(c) >= 0; }) : [];
+      syncChips();
+      syncChannels();
+    }catch(e){}
+  }
+
+  ['f-proprietor','f-whatsapp','f-email','f-business','f-cac','f-offering','f-location','f-duration','f-unit','f-channels-other','f-challenges','f-wants','f-social','f-heard'].forEach(function(id){
+    $(id).addEventListener('input', onChange);
+    $(id).addEventListener('change', onChange);
+  });
+  $('f-cac').addEventListener('blur', function(){
+    this.value = this.value.trim().toUpperCase().replace(/\s+/g,' ');
+  });
+  ['c-yes','c-no','s-student','s-launched','s-running','s-idea'].forEach(function(id){ $(id).addEventListener('change', onChange); });
+
+  /* ---------- helpers ---------- */
+  function durationText(e){
+    var n = Number(e.durationValue);
+    var unit = e.durationUnit === 'months' ? 'month' : 'year';
+    return n + ' ' + unit + (n === 1 ? '' : 's');
+  }
+  function toast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  function challengesText(e){
+    var tags = Array.isArray(e.challengeTags) ? e.challengeTags : [];
+    return (tags.length ? tags.join(', ') + '. ' : '') + (e.challenges || '');
+  }
+  function channelsText(e){
+    var list = Array.isArray(e.channels) ? e.channels : [];
+    return list.map(function(c){
+      return c === 'Other' && e.channelsOther ? 'Other (' + e.channelsOther + ')' : c;
+    }).join(', ');
+  }
+  function fieldPairs(e){
+    return [
+      ["Proprietor's name", e.proprietor],
+      ['WhatsApp number', e.whatsapp || 'Not provided'],
+      ['Email', e.email || 'Not provided'],
+      ['Business name', e.business],
+      ['CAC registration number', e.cac || 'Not provided'],
+      ['What the business sells or does', e.offering || 'Not provided'],
+      ['Stage', e.stage || 'Not provided'],
+      ['State and city', e.location || 'Not provided'],
+      ['Time in business', durationText(e)],
+      ['Where customers find them', channelsText(e) || 'Not provided'],
+      ['Biggest challenges', challengesText(e)],
+      ['What they want from ADTREPRENEUR', e.wants || 'Not provided'],
+      ['Social media', e.social || 'Not provided'],
+      ['How they heard about us', e.heard || 'Not provided'],
+      ['Consent to publicity', e.consent === 'yes' ? 'Yes' : 'No']
+    ];
+  }
+  function plainSummary(e){
+    var lines = ['ADTREPRENEUR client form'];
+    fieldPairs(e).forEach(function(p){ lines.push(p[0] + ': ' + p[1]); });
+    lines.push('Reference: ' + e.id);
+    return lines.join('\n');
+  }
+
+  /* ---------- capabilities ---------- */
+  var capsReady = (async function(){
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    try{ user = await window.claude.use('user'); }catch(e){}
+    try{ db = await window.claude.use('db'); }catch(e){}
+    if (user){
+      try{ uid = await user.id(); }catch(e){}
+      try{ isAdmin = !!(await user.canEdit()); }catch(e){}
+    }
+    if (isAdmin && db){
+      $('nav').hidden = false;
+      startResponses();
+      try{ sampleNS = await window.claude.use('sample'); }catch(e){}
+      $('swotDraft').hidden = !sampleNS;
+    }
+    if (db && uid){ var fn = document.querySelector('#formCard .actions .fine'); if (fn) fn.textContent = 'Your answers go to the ADTREPRENEUR team.'; }
+    route();
+  })();
+
+  async function saveEntry(entry){
+    await Promise.race([capsReady, new Promise(function(r){ setTimeout(r, 5000); })]);
+    if (!db || !uid) { var err = new Error('db unavailable'); err.code = 'no_db'; throw err; }
+    var ref = db.doc('submissions/' + uid);
+    var snap = await ref.get();
+    var old = [];
+    if (snap.exists){
+      var d = snap.data();
+      if (d && Array.isArray(d.entries)) old = d.entries.slice();
+    }
+    old.push(entry);
+    await ref.set({ entries: old });
+  }
+
+  /* ---------- submit ---------- */
+  $('intake').addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    var c = checks();
+    var order = ['proprietor','whatsapp','email','business','cac','offering','stage','location','duration','challenges','consent'];
+    var firstBad = null;
+    order.forEach(function(k){
+      var g = $('g-' + k);
+      if (!c[k]){ g.classList.add('bad'); if (!firstBad) firstBad = k; }
+      else g.classList.remove('bad');
+    });
+    if (firstBad){
+      $('formBanner').classList.add('show');
+      var target = {
+        proprietor:'f-proprietor', whatsapp:'f-whatsapp', email:'f-email', business:'f-business', cac:'f-cac',
+        offering:'f-offering', stage:'s-student', location:'f-location', duration:'f-duration',
+        challenges:'f-challenges', consent:'c-yes'
+      }[firstBad];
+      $(target).focus();
+      return;
+    }
+    $('formBanner').classList.remove('show');
+
+    var entry = {
+      id: Date.now().toString(36).padStart(8,'0') + (Math.random().toString(36) + '0000').slice(2,6),
+      proprietor: val('f-proprietor'),
+      whatsapp: val('f-whatsapp'),
+      email: val('f-email').toLowerCase(),
+      business: val('f-business'),
+      cac: val('f-cac').toUpperCase().replace(/\s+/g,' '),
+      offering: val('f-offering'),
+      stage: stageVal(),
+      location: val('f-location'),
+      durationValue: Number($('f-duration').value),
+      durationUnit: $('f-unit').value,
+      channels: channels.slice(),
+      channelsOther: channels.indexOf('Other') >= 0 ? val('f-channels-other') : '',
+      challengeTags: selected.slice(),
+      challenges: val('f-challenges'),
+      wants: val('f-wants'),
+      social: val('f-social'),
+      heard: val('f-heard'),
+      consent: consentVal(),
+      submittedAt: new Date().toISOString()
+    };
+
+    var btn = $('submitBtn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    var saved = false;
+    try{ await saveEntry(entry); saved = true; }catch(e){ saved = false; }
+    btn.disabled = false; btn.textContent = 'Submit to ADTREPRENEUR';
+    lastEntry = entry;
+    clearDraft();
+    showDone(entry, saved);
+  });
+
+  function showDone(entry, saved){
+    var first = entry.proprietor.split(/\s+/)[0];
+    $('doneTitle').textContent = (saved ? 'Thank you, ' : 'Almost done, ') + first + '.';
+    $('doneLead').textContent = 'Here is what you told us about ' + entry.business + '.';
+    var st = $('doneStatus');
+    if (saved){
+      st.className = 'status';
+      $('doneStatusText').textContent = 'Your answers have reached the ADTREPRENEUR team. Be seen. Stay real.';
+      $('sendBox').hidden = true;
+      $('copyBox').hidden = true;
+    } else {
+      st.className = 'status warn';
+      $('doneStatusText').textContent = 'One last step: send your answers to ADTREPRENEUR on WhatsApp. They have not been sent yet.';
+      var msg = plainSummary(entry);
+      $('wa1').href = 'https://wa.me/2348145929196?text=' + encodeURIComponent(msg);
+      $('sendBox').hidden = false;
+      $('copyText').value = msg;
+      $('copyBox').hidden = false;
+    }
+    var dl = $('summary'); dl.textContent = '';
+    fieldPairs(entry).forEach(function(p){
+      var dt = document.createElement('dt'); dt.textContent = p[0];
+      var dd = document.createElement('dd'); dd.textContent = p[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    $('formCard').hidden = true; $('doneCard').hidden = false;
+    $('doneTitle').focus();
+    window.scrollTo(0,0);
+  }
+
+  $('copyBtn').addEventListener('click', function(){
+    var ta = $('copyText');
+    var fallback = function(){ ta.focus(); ta.select(); toast('Press and hold to copy the selected text'); };
+    try{
+      navigator.clipboard.writeText(ta.value).then(function(){ toast('Copied'); }, fallback);
+    }catch(e){ fallback(); }
+  });
+
+  $('againBtn').addEventListener('click', function(){
+    $('intake').reset(); selected = []; channels = []; syncChips(); syncChannels();
+    Array.prototype.forEach.call(document.querySelectorAll('.field.bad'), function(g){ g.classList.remove('bad'); });
+    clearDraft(); updateProgress();
+    $('doneCard').hidden = true; $('formCard').hidden = false;
+    $('f-proprietor').focus();
+  });
+
+  /* ---------- routing (hash) ---------- */
+  function route(){
+    var h = location.hash;
+    var view = isAdmin && h === '#responses' ? 'resp' : (isAdmin && h === '#swot' ? 'swot' : 'form');
+    $('formView').hidden = view !== 'form';
+    $('respView').hidden = view !== 'resp';
+    $('swotView').hidden = view !== 'swot';
+    $('nav').hidden = !isAdmin;
+    ['navForm','navResp','navSwot'].forEach(function(id){ $(id).removeAttribute('aria-current'); });
+    $({form:'navForm',resp:'navResp',swot:'navSwot'}[view]).setAttribute('aria-current','page');
+    if (view === 'swot') onSwotShow();
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- responses (admin) ---------- */
+  function startResponses(){
+    if (respSub || !db) return;
+    var timer = setTimeout(function(){
+      if (!respLoaded) $('respSummary').textContent = "Can't reach the responses yet. This page keeps trying.";
+    }, 10000);
+    try{
+      respSub = db.collection('submissions').onSnapshot(function(snap){
+        respLoaded = true; clearTimeout(timer);
+        var out = [];
+        snap.docs.forEach(function(d){
+          var data = d.data() || {};
+          (Array.isArray(data.entries) ? data.entries : []).forEach(function(e){ out.push(Object.assign({}, e, { __doc: d.id })); });
+        });
+        out.sort(function(a,b){ return String(b.submittedAt||'').localeCompare(String(a.submittedAt||'')); });
+        rows = out;
+        renderResponses();
+        renderSwotPicker();
+      }, function(){
+        clearTimeout(timer);
+        $('respSummary').textContent = 'Responses are not available to this account.';
+      });
+    }catch(e){
+      clearTimeout(timer);
+      $('respSummary').textContent = 'Responses are not available right now.';
+    }
+  }
+
+  function renderFilters(){
+    var f = $('filters'); f.textContent = '';
+    var yes = rows.filter(function(r){ return r.consent === 'yes'; }).length;
+    var no = rows.length - yes;
+    [['all','All (' + rows.length + ')'],['yes','Consented (' + yes + ')'],['no','Private (' + no + ')']].forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.textContent = p[1];
+      b.setAttribute('aria-pressed', filter === p[0] ? 'true' : 'false');
+      b.addEventListener('click', function(){ filter = p[0]; renderResponses(); });
+      f.appendChild(b);
+    });
+  }
+
+  function cell(tr, cls, text){
+    var td = document.createElement('td');
+    if (cls) td.className = cls;
+    if (typeof text === 'string') td.textContent = text;
+    tr.appendChild(td);
+    return td;
+  }
+
+  var openRows = {};
+  function detailRow(r){
+    var tr = document.createElement('tr'); tr.className = 'detail';
+    var td = document.createElement('td'); td.colSpan = 9;
+    var inner = document.createElement('div'); inner.className = 'detail-in';
+    var dl = document.createElement('dl'); dl.className = 'detail-grid';
+    [
+      ['Email', r.email], ['Stage', r.stage], ['State and city', r.location],
+      ['What they sell or do', r.offering], ['Where customers find them', channelsText(r)],
+      ['What they want from ADTREPRENEUR', r.wants], ['Social media', r.social], ['How they heard about us', r.heard]
+    ].forEach(function(p){
+      var item = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = p[0];
+      var dd = document.createElement('dd'); dd.textContent = p[1] ? String(p[1]) : 'Not given';
+      item.appendChild(dt); item.appendChild(dd); dl.appendChild(item);
+    });
+    inner.appendChild(dl); td.appendChild(inner); tr.appendChild(td);
+    return tr;
+  }
+
+  function renderResponses(){
+    var yes = rows.filter(function(r){ return r.consent === 'yes'; }).length;
+    $('respSummary').textContent = rows.length
+      ? rows.length + (rows.length === 1 ? ' response' : ' responses') + ', ' + yes + ' agreed to be publicized'
+      : 'Waiting for the first response';
+    $('csvBtn').hidden = rows.length === 0;
+    renderFilters();
+
+    var wrap = $('tableWrap');
+    var shown = rows.filter(function(r){ return filter === 'all' || r.consent === filter; });
+    wrap.textContent = '';
+    if (!shown.length){
+      var em = document.createElement('div'); em.className = 'empty';
+      var b = document.createElement('b'); b.textContent = rows.length ? 'Nothing in this filter' : 'No responses yet';
+      em.appendChild(b);
+      em.appendChild(document.createTextNode(rows.length ? 'Try another filter above.' : 'Add the answers clients send on WhatsApp using the box above.'));
+      wrap.appendChild(em);
+      return;
+    }
+    var table = document.createElement('table');
+    var thead = document.createElement('thead'), hr = document.createElement('tr');
+    ['Business','Proprietor','WhatsApp','CAC no.','Running','Challenges','Publicity','Received','Actions'].forEach(function(h){
+      var th = document.createElement('th'); th.scope = 'col'; th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    shown.forEach(function(r){
+      var tr = document.createElement('tr');
+      cell(tr, '', String(r.business || ''));
+      cell(tr, '', String(r.proprietor || ''));
+      cell(tr, 'cac', r.whatsapp ? String(r.whatsapp) : 'Not given');
+      cell(tr, 'cac', r.cac ? String(r.cac) : 'Not provided');
+      cell(tr, '', durationText(r));
+      var ch = cell(tr, '');
+      if (Array.isArray(r.challengeTags) && r.challengeTags.length){
+        var tg = document.createElement('div'); tg.className = 'tags';
+        r.challengeTags.forEach(function(t){ var s = document.createElement('span'); s.textContent = String(t); tg.appendChild(s); });
+        ch.appendChild(tg);
+      }
+      ch.appendChild(document.createTextNode(String(r.challenges || '')));
+      var cs = cell(tr, '');
+      var pill = document.createElement('span');
+      pill.className = 'pill ' + (r.consent === 'yes' ? 'yes' : 'no');
+      pill.textContent = r.consent === 'yes' ? 'Yes' : 'No';
+      cs.appendChild(pill);
+      var when = '';
+      try{
+        var dt = new Date(r.submittedAt);
+        when = dt.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}) + ', ' + dt.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+      }catch(e){}
+      cell(tr, 'when', when);
+      var act = cell(tr, '');
+      var box = document.createElement('div'); box.className = 'acts';
+      var isOpen = !!openRows[r.id];
+      var dtl = document.createElement('button');
+      dtl.type = 'button'; dtl.className = 'rm';
+      dtl.textContent = isOpen ? 'Hide details' : 'Details';
+      dtl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      dtl.addEventListener('click', function(){ openRows[r.id] = !openRows[r.id]; renderResponses(); });
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'rm'; rm.textContent = 'Remove';
+      rm.addEventListener('click', function(){ removeEntry(r, rm); });
+      var swb = document.createElement('button');
+      swb.type = 'button'; swb.className = 'rm'; swb.textContent = 'SWOT';
+      swb.setAttribute('aria-label', 'Open SWOT analysis for ' + String(r.business || 'this client'));
+      swb.addEventListener('click', function(){ pendingClient = r.id; location.hash = '#swot'; });
+      box.appendChild(dtl); box.appendChild(swb); box.appendChild(rm); act.appendChild(box);
+      tbody.appendChild(tr);
+      if (isOpen) tbody.appendChild(detailRow(r));
+    });
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g,'""') + '"';
+  }
+  $('csvBtn').addEventListener('click', async function(){
+    var downloads = null;
+    try{ downloads = await window.claude.use('downloads'); }catch(e){}
+    if (!downloads){ toast('Export is not available in this view'); return; }
+    var head = ["Proprietor's name",'WhatsApp number','Email','Business name','CAC number','What they sell or do','Stage','State and city','Time in business','Where customers find them','Challenge tags','Challenges','What they want from ADTREPRENEUR','Social media','How they heard about us','Consent to publicity','Received'];
+    var lines = [head.map(csvCell).join(',')];
+    rows.forEach(function(r){
+      lines.push([
+        r.proprietor, r.whatsapp || '', r.email || '', r.business, r.cac || '',
+        r.offering || '', r.stage || '', r.location || '', durationText(r), channelsText(r),
+        Array.isArray(r.challengeTags) ? r.challengeTags.join('; ') : '',
+        r.challenges, r.wants || '', r.social || '', r.heard || '',
+        r.consent === 'yes' ? 'Yes' : 'No', r.submittedAt
+      ].map(csvCell).join(','));
+    });
+    try{
+      await downloads.save({ filename: 'adtrepreneur-client-responses.csv', data: lines.join('\r\n') });
+    }catch(e){
+      if (!e || e.code !== 'declined') toast('Export could not be saved');
+    }
+  });
+
+  /* ---------- paste parser ---------- */
+  var LABELS = [
+    ['proprietor', "Proprietor's name"], ['whatsapp', 'WhatsApp number'], ['email', 'Email'],
+    ['business', 'Business name'], ['cac', 'CAC registration number'],
+    ['offering', 'What the business sells or does'], ['stage', 'Stage'], ['location', 'State and city'],
+    ['duration', 'Time in business'], ['channels', 'Where customers find them'],
+    ['challenges', 'Biggest challenges'], ['wants', 'What they want from ADTREPRENEUR'],
+    ['social', 'Social media'], ['heard', 'How they heard about us'],
+    ['consent', 'Consent to publicity'], ['ref', 'Reference']
+  ];
+  var MULTILINE = ['offering', 'challenges', 'wants'];
+  function escRe(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function parseMessage(raw){
+    var text = String(raw || '').replace(/[‘’]/g, "'").replace(/\*/g, '');
+    var got = {}, current = null;
+    text.split(/\r?\n/).forEach(function(line){
+      var t = line.trim(), hit = null;
+      if (!t) return;
+      LABELS.forEach(function(p){
+        if (!hit && t.toLowerCase().indexOf(p[1].toLowerCase() + ':') === 0) hit = p;
+      });
+      if (hit){
+        if (got[hit[0]] === undefined){ got[hit[0]] = t.slice(hit[1].length + 1).trim(); current = hit[0]; }
+        else current = null;
+      } else if (current && MULTILINE.indexOf(current) >= 0){
+        got[current] += '\n' + t;
+      }
+    });
+    if (!got.proprietor && !got.business){
+      return { errors: ["This doesn't look like an ADTREPRENEUR client message. Copy the whole message from WhatsApp and paste it again."] };
+    }
+    var errors = [];
+    var proprietor = (got.proprietor || '').trim();
+    var business = (got.business || '').trim();
+    if (proprietor.length < 2) errors.push("The proprietor's name is missing.");
+    if (business.length < 2) errors.push('The business name is missing.');
+    var dm = /^(\d{1,3})\s*(year|month)s?$/i.exec((got.duration || '').trim());
+    if (!dm) errors.push('The time in business is missing. It should read like "3 years".');
+    var challengesRaw = (got.challenges || '').trim();
+    if (!challengesRaw) errors.push('The biggest challenges are missing.');
+    var cm = /^(yes|no)\b/i.exec((got.consent || '').trim());
+    if (!cm) errors.push('The publicity consent should say Yes or No.');
+    if (errors.length) return { errors: errors };
+
+    var cac = (got.cac || '').trim();
+    if (/^not provided$/i.test(cac)) cac = '';
+    cac = cac.toUpperCase().replace(/\s+/g, ' ');
+    var alt = CHALLENGES.map(escRe).join('|');
+    var tm = new RegExp('^((?:' + alt + ')(?:, (?:' + alt + '))*)\\.\\s*([\\s\\S]*)$').exec(challengesRaw);
+    var tags = tm ? tm[1].split(', ') : [];
+    var free = tm ? tm[2].trim() : challengesRaw;
+    var ref = (got.ref || '').trim().toLowerCase();
+    var id, when = new Date().toISOString();
+    if (/^[0-9a-z]{12}$/.test(ref)){
+      id = ref;
+      var ts = parseInt(ref.slice(0, 8), 36);
+      if (ts > 1577836800000 && ts < 4102444800000) when = new Date(ts).toISOString();
+    } else {
+      id = Date.now().toString(36).padStart(8, '0') + (Math.random().toString(36) + '0000').slice(2, 6);
+    }
+    function clean(v){ v = (v || '').trim(); return /^not provided$/i.test(v) ? '' : v; }
+    var chRaw = clean(got.channels), chs = [], chOther = '', chRest = chRaw;
+    var om = /Other(?:\s*\(([^)]*)\))?/i.exec(chRaw);
+    if (om){ chOther = (om[1] || '').trim(); chRest = chRaw.replace(om[0], ''); }
+    CHANNELS.forEach(function(n){
+      if (n === 'Other') return;
+      if (new RegExp('(^|,\\s*)' + escRe(n) + '\\s*(,|$)', 'i').test(chRest)) chs.push(n);
+    });
+    if (om) chs.push('Other');
+    var stageRaw = clean(got.stage);
+    var stage = STAGES.filter(function(s){ return s.toLowerCase() === stageRaw.toLowerCase(); })[0] || stageRaw;
+    return { errors: [], entry: {
+      whatsapp: clean(got.whatsapp), email: clean(got.email).toLowerCase(),
+      offering: clean(got.offering), stage: stage, location: clean(got.location),
+      channels: chs, channelsOther: chOther,
+      wants: clean(got.wants), social: clean(got.social), heard: clean(got.heard),
+      id: id, proprietor: proprietor, business: business, cac: cac,
+      durationValue: Number(dm[1]), durationUnit: dm[2].toLowerCase() === 'month' ? 'months' : 'years',
+      challengeTags: tags, challenges: free, consent: cm[1].toLowerCase(),
+      submittedAt: when, source: 'whatsapp'
+    } };
+  }
+  /* ---------- end paste parser ---------- */
+
+  $('pasteBtn').addEventListener('click', async function(){
+    var err = $('pasteErr'), btn = $('pasteBtn');
+    err.classList.remove('show');
+    var res = parseMessage($('pasteBox').value);
+    if (res.errors.length){ err.textContent = res.errors.join(' '); err.classList.add('show'); return; }
+    if (rows.some(function(r){ return r.id === res.entry.id; })){
+      err.textContent = 'This response is already in the table.'; err.classList.add('show'); return;
+    }
+    btn.disabled = true; btn.textContent = 'Adding…';
+    try{
+      await saveEntry(res.entry);
+      $('pasteBox').value = '';
+      toast('Response added');
+    }catch(e){
+      err.textContent = 'Could not save this response. Try again.'; err.classList.add('show');
+    }
+    btn.disabled = false; btn.textContent = 'Add to responses';
+  });
+
+  var armedTimer = null;
+  async function removeEntry(r, btn){
+    if (!btn.classList.contains('armed')){
+      btn.classList.add('armed'); btn.textContent = 'Tap again to remove';
+      clearTimeout(armedTimer);
+      armedTimer = setTimeout(function(){ btn.classList.remove('armed'); btn.textContent = 'Remove'; }, 4000);
+      return;
+    }
+    btn.disabled = true;
+    try{
+      var ref = db.doc('submissions/' + r.__doc);
+      var snap = await ref.get();
+      var d = snap.exists ? snap.data() : null;
+      if (!d || !Array.isArray(d.entries)) throw new Error('missing');
+      var list = d.entries.filter(function(e){ return e.id !== r.id; });
+      if (list.length) await ref.set({ entries: list }); else await ref.delete();
+      toast('Response removed');
+    }catch(e){
+      btn.disabled = false; btn.classList.remove('armed'); btn.textContent = 'Remove';
+      toast('Could not remove this response');
+    }
+  }
+
+  /* ---------- SWOT (admin) ---------- */
+  var QUADS = [
+    { key:'strengths',     title:'Strengths',     sub:'Inside the business: what works',          cls:'q-s' },
+    { key:'weaknesses',    title:'Weaknesses',    sub:'Inside the business: what holds it back',  cls:'q-w' },
+    { key:'opportunities', title:'Opportunities', sub:'Outside: what it could use',               cls:'q-o' },
+    { key:'threats',       title:'Threats',       sub:'Outside: what could hurt it',              cls:'q-t' }
+  ];
+  var EXAMPLE = {
+    id:'example', proprietor:'Amaka Eze', whatsapp:'08012345678', email:'', business:'Amaka Bakes',
+    cac:'', offering:'Custom cakes and small chops for birthdays and office events, baked at home and delivered by dispatch rider.',
+    stage:'Running 6+ months', location:'Benin City, Edo', durationValue:8, durationUnit:'months',
+    channels:['Instagram','WhatsApp','Word of mouth'], channelsOther:'', challengeTags:['Finding customers','Pricing'],
+    challenges:'Orders come in bursts around weekends. I am not sure my prices cover gas and delivery.',
+    wants:'Help getting more office orders', social:'@amakabakes', heard:'A friend', consent:'yes'
+  };
+  var sw = { id:null, entry:null, data:null, tok:0, undo:null };
+  var pending = null, saving = false, saveTimer = null, draftCtl = null, jsPdfP = null;
+
+  function blankSwot(){ return { extra:'', strengths:[], weaknesses:[], opportunities:[], threats:[], summary:'' }; }
+  function cloneData(d){ return JSON.parse(JSON.stringify(d)); }
+  function docKey(id){ return String(id).replace(/[^A-Za-z0-9_-]/g, '_'); }
+  function normaliseSwot(raw){
+    var out = blankSwot();
+    if (!raw || typeof raw !== 'object') return out;
+    out.extra = typeof raw.extra === 'string' ? raw.extra : '';
+    out.summary = typeof raw.summary === 'string' ? raw.summary : '';
+    QUADS.forEach(function(q){
+      out[q.key] = Array.isArray(raw[q.key]) ? raw[q.key].map(String) : [];
+    });
+    return out;
+  }
+  function pointsOf(d, key){ return (d[key] || []).map(function(s){ return String(s).trim(); }).filter(Boolean); }
+  function hasPoints(d){ return QUADS.some(function(q){ return pointsOf(d, q.key).length > 0; }); }
+
+  function setSwotStatus(t){ $('swotStatus').textContent = t || ''; }
+  function setSaved(t){ $('swotSaved').textContent = t || ''; }
+  function grow(ta){ ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 2, 58) + 'px'; }
+
+  /* picker */
+  function renderSwotPicker(){
+    var sel = $('swotClient'); if (!sel) return;
+    var cur = sw.id || '';
+    sel.textContent = '';
+    function opt(v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+    opt('', rows.length ? 'Choose a client' : 'No responses yet. Try the example');
+    rows.forEach(function(r){ opt(r.id, String(r.business || 'Unnamed') + (r.proprietor ? ', ' + r.proprietor : '')); });
+    opt('example', 'Example client (not saved)');
+    var known = cur === 'example' || rows.some(function(r){ return r.id === cur; });
+    if (cur && !known){ sw.id = null; sw.entry = null; $('swotBody').hidden = true; cur = ''; }
+    if (cur && cur !== 'example'){
+      sw.entry = rows.filter(function(r){ return r.id === cur; })[0];
+      renderFacts();
+    }
+    sel.value = cur;
+  }
+
+  function onSwotShow(){
+    renderSwotPicker();
+    loadJsPdf().catch(function(){});
+    if (pendingClient){
+      var id = pendingClient; pendingClient = null;
+      if (rows.some(function(r){ return r.id === id; })){ $('swotClient').value = id; selectClient(id); }
+    }
+  }
+  $('swotClient').addEventListener('change', function(){ selectClient(this.value); });
+
+  async function selectClient(id){
+    flushSave();
+    if (draftCtl){ try{ draftCtl.abort(); }catch(e){} }
+    var entry = id === 'example' ? EXAMPLE : rows.filter(function(r){ return r.id === id; })[0];
+    var tok = ++sw.tok;
+    sw.undo = null; $('swotUndo').hidden = true; setSwotStatus(''); setSaved('');
+    if (!entry){ sw.id = null; sw.entry = null; $('swotBody').hidden = true; return; }
+    sw.id = id; sw.entry = entry; sw.data = blankSwot();
+    $('swotBody').hidden = false;
+    $('swotSave').hidden = id === 'example';
+    renderSwot();
+    if (id === 'example'){ setSaved('Example only. Nothing here is saved.'); return; }
+    if (!db) return;
+    try{
+      var snap = await db.doc('swots/' + docKey(id)).get();
+      if (tok !== sw.tok) return;
+      if (snap.exists){ sw.data = normaliseSwot(snap.data()); renderSwot(); setSaved('Loaded the saved analysis.'); }
+    }catch(e){
+      if (tok === sw.tok) setSaved('Could not load a saved analysis. New points will still save.');
+    }
+  }
+
+  /* rendering */
+  function renderFacts(){
+    var dl = $('swotFacts'); dl.textContent = '';
+    fieldPairs(sw.entry).forEach(function(p){
+      if (p[0] === 'Consent to publicity') return;
+      var wrap = document.createElement('div');
+      var dt = document.createElement('dt'); dt.textContent = p[0];
+      var dd = document.createElement('dd'); dd.textContent = String(p[1]);
+      wrap.appendChild(dt); wrap.appendChild(dd); dl.appendChild(wrap);
+    });
+  }
+  function renderSwot(){
+    renderFacts();
+    $('swotExtra').value = sw.data.extra;
+    $('swotSummary').value = sw.data.summary;
+    var grid = $('swotGrid'); grid.textContent = '';
+    QUADS.forEach(function(q){
+      var sec = document.createElement('section'); sec.className = 'quad ' + q.cls;
+      var h = document.createElement('h3'); h.textContent = q.title; sec.appendChild(h);
+      var sub = document.createElement('p'); sub.className = 'fine'; sub.textContent = q.sub; sec.appendChild(sub);
+      var ul = document.createElement('ul'); ul.className = 'items';
+      sw.data[q.key].forEach(function(text, i){
+        var li = document.createElement('li');
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.maxLength = 240; ta.rows = 2;
+        ta.setAttribute('aria-label', q.title + ' point ' + (i + 1));
+        ta.addEventListener('input', function(){ sw.data[q.key][i] = ta.value; grow(ta); queueSave(); });
+        var x = document.createElement('button');
+        x.type = 'button'; x.className = 'x'; x.textContent = '×';
+        x.setAttribute('aria-label', 'Remove ' + q.title.toLowerCase() + ' point ' + (i + 1));
+        x.addEventListener('click', function(){ sw.data[q.key].splice(i, 1); renderSwot(); queueSave(); });
+        li.appendChild(ta); li.appendChild(x); ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      var add = document.createElement('button');
+      add.type = 'button'; add.className = 'add'; add.textContent = '+ Add a point';
+      add.addEventListener('click', function(){
+        sw.data[q.key].push(''); renderSwot();
+        var tas = $('swotGrid').querySelectorAll('.' + q.cls + ' textarea');
+        if (tas.length) tas[tas.length - 1].focus();
+      });
+      sec.appendChild(add);
+      grid.appendChild(sec);
+    });
+    Array.prototype.forEach.call(grid.querySelectorAll('textarea'), grow);
+  }
+  $('swotExtra').addEventListener('input', function(){ if (sw.data){ sw.data.extra = this.value; queueSave(); } });
+  $('swotSummary').addEventListener('input', function(){ if (sw.data){ sw.data.summary = this.value; queueSave(); } });
+
+  /* saving: one write at a time, a snapshot per change */
+  function queueSave(){
+    if (!sw.id || sw.id === 'example' || !db) return;
+    pending = { id: sw.id, name: String(sw.entry.business || ''), data: cloneData(sw.data) };
+    setSaved('Unsaved changes');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(drainSaves, 1200);
+  }
+  function flushSave(){ clearTimeout(saveTimer); if (pending) drainSaves(); }
+  async function drainSaves(){
+    if (saving) return;
+    saving = true;
+    while (pending){
+      var p = pending; pending = null;
+      if (p.id === sw.id) setSaved('Saving');
+      try{
+        var body = Object.assign({}, p.data, { clientName: p.name, updatedAt: new Date().toISOString() });
+        await db.doc('swots/' + docKey(p.id)).set(body);
+        if (p.id === sw.id && !pending) setSaved('Saved');
+      }catch(e){
+        if (p.id === sw.id) setSaved('Could not save. Your points are still on screen.');
+      }
+    }
+    saving = false;
+  }
+  $('swotSave').addEventListener('click', function(){
+    if (!pending){ setSaved('Saved'); toast('Saved'); return; }
+    flushSave(); toast('Saving');
+  });
+
+  /* drafting with Claude */
+  var DRAFT_ERRORS = {
+    not_granted: 'Drafting was not allowed. You can allow it from this page’s Permissions menu.',
+    rate_limited: 'Too many requests just now. Try again in a minute.',
+    invalid_json: 'Claude’s answer could not be read. Try again.',
+    cancelled: 'Stopped. Nothing was changed.'
+  };
+  function draftPrompt(entry, extra){
+    var facts = fieldPairs(entry).filter(function(p){ return p[0] !== 'Consent to publicity'; })
+      .map(function(p){ return p[0] + ': ' + p[1]; }).join('\n');
+    return [
+      'You are a small-business advisor at ADTREPRENEUR, a Nigerian company that helps young businesses get seen and grow. Write a SWOT analysis for the client below.',
+      '',
+      'Rules:',
+      '- Ground every point in the client details or the extra notes. Do not invent facts, figures, prices or competitors.',
+      '- Strengths and Weaknesses are about the business itself. Opportunities and Threats are about its market and surroundings. Local conditions (for example power supply, delivery costs, social media reach, pressure on imported inputs) may appear only when they plausibly apply to this business and its location.',
+      '- 3 to 5 points per quadrant. Each point is one plain sentence under 140 characters, no jargon.',
+      '- "summary" is one sentence under 220 characters naming what the client should tackle first.',
+      '- Reply with JSON only, in this shape: {"strengths":[],"weaknesses":[],"opportunities":[],"threats":[],"summary":""}',
+      '',
+      'Client details:',
+      facts,
+      '',
+      'Extra notes from the ADTREPRENEUR team:',
+      extra && extra.trim() ? extra.trim() : 'None.'
+    ].join('\n');
+  }
+  function setDrafting(on){
+    $('swotDraft').disabled = on; $('swotStop').hidden = !on; $('swotClient').disabled = on;
+    $('swotDraft').textContent = on ? 'Drafting' : 'Draft with Claude';
+  }
+  $('swotDraft').addEventListener('click', async function(){
+    if (!sampleNS || !sw.entry) return;
+    var forTok = sw.tok, before = cloneData(sw.data);
+    var ctl = new AbortController(); draftCtl = ctl;
+    setDrafting(true); setSwotStatus('Claude is drafting. This takes a few seconds.');
+    try{
+      var out = await sampleNS.json(draftPrompt(sw.entry, sw.data.extra), { modelTier:'default', cache:false, signal:ctl.signal });
+      if (forTok !== sw.tok) return;
+      if (!out || typeof out !== 'object') throw { code:'invalid_json' };
+      var next = cloneData(sw.data), got = 0;
+      QUADS.forEach(function(q){
+        var list = Array.isArray(out[q.key]) ? out[q.key] : [];
+        next[q.key] = list.map(function(s){ return String(s).trim().slice(0, 240); }).filter(Boolean).slice(0, 6);
+        got += next[q.key].length;
+      });
+      if (!got) throw { code:'invalid_json' };
+      if (typeof out.summary === 'string') next.summary = out.summary.trim().slice(0, 300);
+      sw.undo = before; sw.data = next;
+      renderSwot(); queueSave();
+      $('swotUndo').hidden = false;
+      setSwotStatus('Draft added. Edit anything, or undo it.');
+    }catch(e){
+      if (forTok !== sw.tok) return;
+      var code = e && e.code;
+      setSwotStatus(DRAFT_ERRORS[code] || 'Drafting is not available right now. You can write the points yourself.');
+    }finally{
+      if (draftCtl === ctl) draftCtl = null;
+      setDrafting(false);
+    }
+  });
+  $('swotStop').addEventListener('click', function(){ if (draftCtl){ try{ draftCtl.abort(); }catch(e){} } });
+  $('swotUndo').addEventListener('click', function(){
+    if (!sw.undo) return;
+    sw.data = sw.undo; sw.undo = null; $('swotUndo').hidden = true;
+    renderSwot(); queueSave(); setSwotStatus('Draft undone.');
+  });
+
+  /* ---------- swot pdf ---------- */
+  function loadJsPdf(){
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+    if (jsPdfP) return jsPdfP;
+    jsPdfP = new Promise(function(res, rej){
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+      s.onload = function(){ (window.jspdf && window.jspdf.jsPDF) ? res(window.jspdf.jsPDF) : (jsPdfP = null, rej(new Error('jspdf missing'))); };
+      s.onerror = function(){ jsPdfP = null; rej(new Error('jspdf load failed')); };
+      document.head.appendChild(s);
+    });
+    return jsPdfP;
+  }
+  function pdfSafe(s){
+    return String(s == null ? '' : s)
+      .replace(/₦/g, 'NGN ')
+      .replace(/[‘’‚′]/g, "'")
+      .replace(/[“”„″]/g, '"')
+      .replace(/[–—−]/g, '-')
+      .replace(/…/g, '...')
+      .replace(/[•·●]/g, '-')
+      .replace(/ /g, ' ')
+      .replace(/\r/g, '')
+      .replace(/[^\n\x20-\x7E\xA1-\xFF]/g, '');
+  }
+  function buildSwotPdf(JsPDF, d){
+    var doc = new JsPDF({ unit:'mm', format:'a4', orientation:'portrait', compress:true });
+    var W = 210, H = 297, M = 14, CW = W - 2 * M, PT = 0.3528;
+    var NAVY = [13,13,13], AMBER = [200,242,60], TEAL = [200,242,60], SLATE = [74,74,68], STONE = [216,212,200];
+    var INK = [13,13,13], MUTED = [74,74,68], PAPER = [244,242,236], LINE = [216,212,200], WHITE = [255,255,255];
+    function fill(c){ doc.setFillColor(c[0], c[1], c[2]); }
+    function ink(c){ doc.setTextColor(c[0], c[1], c[2]); }
+    function stroke(c){ doc.setDrawColor(c[0], c[1], c[2]); }
+    function font(style, size){ doc.setFont('helvetica', style); doc.setFontSize(size); }
+    doc.setLineHeightFactor(1.28);
+    doc.setProperties({ title:'SWOT analysis - ' + pdfSafe(d.business), author:'ADTREPRENEUR' });
+
+    /* header band */
+    fill(NAVY); doc.rect(0, 0, W, 30, 'F');
+    var s = 12/750, ox = M, oy = 9.3;
+    function X(x){ return ox + (x - 265) * s; } function Y(y){ return oy + (y - 175) * s; }
+    fill(WHITE); doc.triangle(X(640), Y(175), X(1015), Y(893), X(265), Y(893), 'F');
+    fill(NAVY); doc.triangle(X(640), Y(420), X(797), Y(762), X(484), Y(762), 'F');
+    doc.rect(X(571), Y(762), (711 - 571) * s, (893 - 762) * s, 'F');
+    fill(AMBER); doc.circle(X(860), Y(301), 60 * s, 'F');
+    ink(WHITE); font('bold', 13); doc.text('ADTREPRENEUR', M + 14, 17.4, { charSpace:0.5 });
+    ink(AMBER); font('bold', 11); doc.text('SWOT ANALYSIS', W - M, 14.5, { align:'right', charSpace:0.6 });
+    ink(WHITE); font('normal', 8.5); doc.text(pdfSafe(d.dateText), W - M, 20.5, { align:'right' });
+
+    /* title block */
+    var y = 44;
+    ink(NAVY); font('bold', 22);
+    var tl = doc.splitTextToSize(pdfSafe(d.business) || 'Client', CW).slice(0, 2);
+    doc.text(tl, M, y, { lineHeightFactor:1.1 });
+    y += 9 * (tl.length - 1) + 7;
+    ink(MUTED); font('normal', 10);
+    if (d.proprietor) doc.text('Prepared for ' + pdfSafe(d.proprietor), M, y);
+    y += 6;
+
+    /* snapshot strip */
+    fill(PAPER); doc.roundedRect(M, y, CW, 15, 2, 2, 'F');
+    var cellW = CW / d.facts.length;
+    d.facts.forEach(function(f, k){
+      var cx = M + 4 + k * cellW;
+      ink(MUTED); font('bold', 6.8); doc.text(pdfSafe(f[0]).toUpperCase(), cx, y + 5.6, { charSpace:0.3 });
+      ink(INK); font('normal', 9.5);
+      var v = doc.splitTextToSize(pdfSafe(f[1]) || '-', cellW - 6);
+      var one = v[0] + (v.length > 1 ? '...' : '');
+      doc.text(one, cx, y + 11.2);
+    });
+    y += 15;
+
+    /* focus first */
+    if (d.summary && d.summary.trim()){
+      y += 7;
+      font('normal', 10.5);
+      var slAll = doc.splitTextToSize(pdfSafe(d.summary.trim()), CW - 7);
+      var sl = slAll.slice(0, 3);
+      if (slAll.length > 3) sl[2] = sl[2].replace(/\s*\S{0,3}$/, '') + '...';
+      var last = y + 5.4 + (sl.length - 1) * 5;
+      fill(AMBER); doc.rect(M, y - 3.4, 1.6, last - y + 5.2, 'F');
+      ink(NAVY); font('bold', 6.8); doc.text('FOCUS FIRST', M + 5, y, { charSpace:0.3 });
+      ink(INK); font('normal', 10.5); doc.text(sl, M + 5, y + 5.4, { lineHeightFactor:1.2 });
+      y = last + 1.8;
+    }
+
+    /* grid */
+    var gy = y + 7, gb = H - 19, gap = 5;
+    var cw = (CW - gap) / 2, ch = (gb - gy - gap) / 2;
+    var spec = {
+      strengths:     { color:TEAL,  text:NAVY,  tag:'INTERNAL' },
+      weaknesses:    { color:NAVY,  text:WHITE, tag:'INTERNAL' },
+      opportunities: { color:STONE, text:NAVY,  tag:'EXTERNAL' },
+      threats:       { color:SLATE, text:WHITE, tag:'EXTERNAL' }
+    };
+    QUADS.forEach(function(q, n){
+      var x = M + (n % 2) * (cw + gap), top = gy + Math.floor(n / 2) * (ch + gap), sp = spec[q.key];
+      fill(PAPER); doc.roundedRect(x, top, cw, ch, 2.5, 2.5, 'F');
+      fill(sp.color); doc.roundedRect(x, top, cw, 10, 2.5, 2.5, 'F'); doc.rect(x, top + 5, cw, 5, 'F');
+      ink(sp.text); font('bold', 11.5); doc.text(q.title, x + 4.5, top + 6.6);
+      font('bold', 6.5); doc.text(sp.tag, x + cw - 4.5, top + 6.4, { align:'right', charSpace:0.4 });
+
+      var items = (d.quads[q.key] || []).slice();
+      var bodyTop = top + 10 + 4, avail = ch - 10 - 4 - 3, textW = cw - 12.5, dropped = 0;
+      if (!items.length){
+        ink(MUTED); font('italic', 9); doc.text('No points added.', x + 4.5, bodyTop + 3);
+        return;
+      }
+      function lay(list, fs){
+        font('normal', fs);
+        var lh = fs * PT * 1.28, g = fs >= 9 ? 2.6 : 1.7;
+        var blocks = list.map(function(t){ return doc.splitTextToSize(pdfSafe(t), textW); });
+        var total = blocks.reduce(function(a, b){ return a + b.length * lh; }, 0) + g * (blocks.length - 1);
+        return { blocks:blocks, lh:lh, g:g, total:total, fs:fs };
+      }
+      var L = null;
+      for (var fs = 11; fs >= 7; fs -= 0.5){
+        var t = lay(items, fs);
+        if (t.total <= avail){ L = t; break; }
+      }
+      if (!L){
+        while (items.length > 1){
+          items.pop(); dropped++;
+          var t2 = lay(items, 7);
+          if (t2.total <= avail - 4){ L = t2; break; }
+        }
+        if (!L) L = lay(items, 7);
+      }
+      var ty = bodyTop;
+      L.blocks.forEach(function(lines){
+        fill(sp.color); doc.circle(x + 5.2, ty + L.fs * PT * 0.62, 0.75, 'F');
+        ink(INK); font('normal', L.fs);
+        doc.text(lines, x + 8.2, ty + L.fs * PT * 0.88, { lineHeightFactor:1.28 });
+        ty += lines.length * L.lh + L.g;
+      });
+      if (dropped){
+        ink(MUTED); font('italic', 7.5); doc.text('+ ' + dropped + ' more not shown', x + 8.2, ty + 2);
+      }
+    });
+
+    /* footer */
+    stroke(LINE); doc.setLineWidth(0.3); doc.line(M, H - 14, W - M, H - 14);
+    fill(AMBER); doc.rect(M, H - 14.6, 14, 1.2, 'F');
+    ink(MUTED); font('normal', 8);
+    doc.text('Prepared by ADTREPRENEUR', M, H - 9);
+    doc.text('Be seen. Stay real.', W - M, H - 9, { align:'right' });
+    return doc;
+  }
+  /* ---------- end swot pdf ---------- */
+
+  function pdfFileName(name){
+    var s = String(name || 'client').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+    return (s || 'client') + '-swot-analysis.pdf';
+  }
+  $('swotPdf').addEventListener('click', async function(){
+    var btn = this;
+    if (!sw.entry || !sw.data) return;
+    if (!hasPoints(sw.data)){ toast('Add at least one point first'); return; }
+    var downloads = null;
+    try{ downloads = await window.claude.use('downloads'); }catch(e){}
+    if (!downloads){ toast('Downloads are not available in this view'); return; }
+    var e = sw.entry, d = sw.data;
+    var payload = {
+      business: e.business, proprietor: e.proprietor,
+      dateText: new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }),
+      facts: [['Stage', e.stage || 'Not given'], ['Location', e.location || 'Not given'], ['Time in business', durationText(e)], ['CAC number', e.cac || 'Not provided']],
+      summary: d.summary,
+      quads: { strengths:pointsOf(d,'strengths'), weaknesses:pointsOf(d,'weaknesses'), opportunities:pointsOf(d,'opportunities'), threats:pointsOf(d,'threats') }
+    };
+    btn.disabled = true; var label = btn.textContent; btn.textContent = 'Preparing PDF';
+    try{
+      var J = await loadJsPdf();
+      var doc = buildSwotPdf(J, payload);
+      var res = await downloads.save({ filename: pdfFileName(e.business), data: doc.output('blob') });
+      if (res && res.status === 'saved') toast('PDF saved');
+    }catch(err){
+      if (!err || err.code !== 'declined') toast('The PDF could not be made. Check your connection and try again.');
+    }finally{
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+
+  /* ---------- start ---------- */
+  loadDraft();
+  updateProgress();
+  route();
+})();
+</script>
+
+</body>
+</html>
