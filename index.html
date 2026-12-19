@@ -3,150 +3,459 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ADTREPRENEUR: Be seen. Stay real.</title>
-<meta name="description" content="Adtrepreneur helps student entrepreneurs, infant startups and young businesses in Nigeria get seen and stay real.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff · ADTREPRENEUR</title>
 <meta name="theme-color" content="#0D0D0D">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--ink:#0D0D0D;--bone:#F4F2EC;--volt:#C8F23C;--graph:#4A4A44;--stone:#D8D4C8}
+[hidden]{display:none!important}
+:root{--paper:#F4F2EC;--card:#fff;--ink:#0D0D0D;--muted:#4A4A44;--line:#D8D4C8;--volt:#C8F23C;--volt-soft:#EAF5C0;--danger:#B3123F;--danger-soft:#FFE6EE;
+--f-display:'Sora','Trebuchet MS',system-ui,sans-serif;--f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bone);line-height:1.6;font-size:17px}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;font-weight:800;color:var(--ink);line-height:1.05;letter-spacing:-.03em;margin:0}
-a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--volt);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:10;font-weight:700}
-.skip:focus{left:8px}
-header{background:var(--ink);color:var(--bone)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:Sora,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--bone)}
-.nav a.link{color:var(--bone);text-decoration:none;font-weight:500;margin-left:22px;white-space:nowrap}
-@media (max-width:520px){.nav a.link{margin-left:0;margin-right:16px;font-size:15px}}
-.nav a.link:hover{color:var(--volt)}
-.btn{display:inline-block;background:var(--volt);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:12px;min-height:44px}
-.btn:hover{background:#d6ff52}
-.btn.ghost{background:transparent;color:var(--bone);border:2px solid var(--bone)}
-.btn.ghost:hover{background:rgba(244,242,236,.12)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
-section:not(.dark) a:focus-visible{outline-color:var(--ink)}
-.hero{padding:56px 0 88px}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
-.hero h1{color:var(--bone);font-size:clamp(44px,8vw,88px);margin:16px 0 20px}
-.hl{background:var(--volt);color:var(--ink);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.hero p{max-width:620px;font-size:20px;margin:0 0 28px;color:var(--bone)}
-.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
-section{padding:72px 0}
-section h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
-.lead{max-width:680px;color:var(--graph);margin:0 0 36px}
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.card{background:#fff;border:1px solid var(--stone);border-radius:16px;padding:26px}
-.card h3{font-size:22px;margin-bottom:8px;letter-spacing:-.02em}
-.card p{margin:0;color:var(--graph)}
-.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--volt);color:var(--ink);padding:4px 10px;border-radius:999px;margin-bottom:14px}
-ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:16px;counter-reset:s;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-ol.steps li{counter-increment:s;background:#fff;border:1px solid var(--stone);border-radius:16px;padding:22px 22px 22px 70px;position:relative}
-ol.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--bone);font-family:Sora,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
-ol.steps li:nth-child(3)::before{background:var(--volt);color:var(--ink)}
-ol.steps strong{display:block;color:var(--ink);margin-bottom:4px}
-.alt{background:#E9E6DB}
-.dark{background:var(--ink);color:var(--bone)}
-.dark h2{color:var(--bone)}
-.dark .lead{color:#D6D3CB}
-.pilot{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
-.note{font-size:14px;color:#D6D3CB}
-footer{padding:36px 0;background:var(--ink);color:#D6D3CB;font-size:15px;border-top:1px solid #2a2a27}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--bone)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(13,13,13,.35);outline-offset:2px}
+.top{background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.top .brand{font:800 18px var(--f-display);letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.top .brand svg{width:26px;height:26px;fill:var(--volt)}
+.top nav{display:flex;gap:6px;margin-left:12px;flex:1}
+.top nav button{background:none;border:0;color:#BDBAB0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600;min-height:44px}
+.top nav button[aria-current=page]{background:var(--volt);color:var(--ink)}
+.top .who{font-size:13px;color:#BDBAB0}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+h2{font:800 26px var(--f-display);letter-spacing:-.01em}
+.sub{color:var(--muted);margin-top:4px}
+.btn{background:var(--ink);color:var(--paper);border:0;border-radius:10px;padding:0 18px;min-height:46px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.volt{background:var(--volt);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;min-height:46px}
+textarea{resize:vertical;min-height:70px}
+.fine{font-size:13px;color:var(--muted)}
+.field{margin:14px 0}
+.login{max-width:420px;margin:8vh auto 0}
+.login h2{margin-bottom:6px}
+.err{background:var(--danger-soft);color:var(--danger);padding:10px 12px;border-radius:10px;margin:12px 0;font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.bar input[type=search]{flex:1 1 240px;width:auto}
+.bar select{width:auto}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#FAF9F5;position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td .tag{display:inline-block;background:var(--volt-soft);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
+td select{min-height:34px;padding:4px 8px;font-size:13px}
+.empty{padding:40px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font:700 18px var(--f-display);margin-bottom:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 22px;margin:14px 0}
+.facts dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.facts dd{margin:0 0 2px;overflow-wrap:anywhere}
+.quads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+@media(max-width:720px){.quads{grid-template-columns:minmax(0,1fr)}}
+.quad{border:1.5px solid var(--ink);border-radius:12px;padding:14px}
+.quad.s{background:var(--volt-soft)}.quad.w{background:#fff}.quad.o{background:#fff}.quad.t{background:var(--ink);color:var(--paper)}
+.quad.t textarea{background:#1B1B18;color:var(--paper);border-color:#34342E}
+.quad h3{font:800 17px var(--f-display)}
+.quad .fine{margin-bottom:8px}.quad.t .fine{color:#BDBAB0}
+.quad ul{list-style:none;margin:0;padding:0}
+.quad li{display:flex;gap:6px;margin-bottom:8px}
+.quad li textarea{min-height:56px}
+.quad .x{background:none;border:0;font-size:22px;cursor:pointer;color:inherit;width:36px;flex:none}
+.quad .add{background:none;border:1.5px dashed currentColor;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+details.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0;background:#FAF9F5}
+details.box summary{cursor:pointer;font-weight:700}
+.setup{background:var(--danger-soft);color:var(--danger);border-radius:12px;padding:18px}
+#printArea{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .top,.wrap,.toast{display:none!important}
+  #printArea{display:block;padding:0;color:#000;font:12pt/1.4 var(--f-body)}
+  #printArea h1{font:800 22pt var(--f-display);margin:0 0 2pt}
+  #printArea .meta{color:#444;margin-bottom:12pt}
+  #printArea .pg{display:grid;grid-template-columns:1fr 1fr;gap:10pt}
+  #printArea .pq{border:1.5pt solid #000;padding:8pt 10pt;break-inside:avoid}
+  #printArea .pq h2{font:800 13pt var(--f-display);margin-bottom:4pt}
+  #printArea .pq ul{margin:0;padding-left:14pt}
+  #printArea .focus{margin-top:12pt;border-left:5pt solid #C8F23C;padding-left:10pt}
+  #printArea .ft{margin-top:16pt;font-size:9pt;color:#555}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header>
-<div class="wrap">
-<div class="nav">
-<a class="brand" href="/" aria-label="ADTREPRENEUR home">
-<svg width="44" height="44" viewBox="230 130 820 800" aria-hidden="true"><path fill="#F4F2EC" fill-rule="evenodd" d="M640 175 L1015 893 L265 893 Z M640 420 L797 762 L711 762 L711 895 L571 895 L571 762 L484 762 Z"/><circle cx="860" cy="301" r="60" fill="#C8F23C"/></svg>
-ADTREPRENEUR
-</a>
-<nav aria-label="Main"><a class="link" href="#how">How it works</a><a class="link" href="#offer">What you get</a><a class="link" href="#join">Join the pilot</a></nav>
+<div id="setupMsg" class="wrap" hidden>
+  <div class="setup"><b>Storage is not connected yet.</b><br>Open <code>config.js</code> and paste your Supabase URL and anon key, then redeploy. Steps are in README.md.</div>
 </div>
-<div class="hero">
-<div class="eyebrow">For young Nigerian founders</div>
-<h1>Be seen.<br><span class="hl">Stay real.</span></h1>
-<p>Adtrepreneur helps student entrepreneurs, infant startups and young businesses get noticed by people who will buy, get advice that fits, and find the training and funding already out there.</p>
-<div class="actions">
-<a class="btn" href="#join">Join the pilot</a>
-<a class="btn ghost" href="#how">See how it works</a>
-</div>
-</div>
-</div>
-</header>
 
-<main id="main">
+<!-- LOGIN -->
+<div id="loginView" class="wrap" hidden>
+  <form class="card login" id="loginForm">
+    <h2>Staff sign in</h2>
+    <p class="sub">ADTREPRENEUR team only.</p>
+    <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <div class="err" id="loginErr" hidden></div>
+    <button class="btn" type="submit" id="loginBtn">Sign in</button>
+  </form>
+</div>
 
-<section id="who">
-<div class="wrap">
-<h2>Built for young founders</h2>
-<p class="lead">Running a business in Nigeria is hard when nobody knows you exist. Adtrepreneur is for you if you are:</p>
-<div class="grid g3">
-<div class="card"><h3>A student entrepreneur</h3><p>Building something on campus or online, between lectures and with little capital.</p></div>
-<div class="card"><h3>An infant startup</h3><p>Just launched, with a first product or service and big plans to grow.</p></div>
-<div class="card"><h3>A young business</h3><p>Past launch, but stuck on growth, marketing or finding your next customers.</p></div>
-</div>
-</div>
-</section>
+<!-- APP -->
+<div id="appView" hidden>
+  <header class="top">
+    <div class="brand"><svg viewBox="230 130 820 800" aria-hidden="true"><path fill-rule="evenodd" d="M640 175 L1015 893 L265 893 Z M640 420 L797 762 L711 762 L711 895 L571 895 L571 762 L484 762 Z"/><circle cx="860" cy="301" r="60"/></svg>ADTREPRENEUR · Staff</div>
+    <nav aria-label="Staff views">
+      <button id="tabResp" aria-current="page">Responses</button>
+      <button id="tabSwot">SWOT analysis</button>
+    </nav>
+    <span class="who" id="who"></span>
+    <button class="btn ghost sm" id="outBtn" style="color:#F4F2EC;border-color:#F4F2EC">Sign out</button>
+  </header>
 
-<section id="how" class="alt">
-<div class="wrap">
-<h2>How ADTREPRENEUR works</h2>
-<p class="lead">Five simple steps, from joining the community to getting matched with real opportunities.</p>
-<ol class="steps">
-<li><strong>Join the community</strong>Get into our WhatsApp groups and broadcasts for tips and shout-outs.</li>
-<li><strong>Get a business check-up</strong>We study your business and find your strengths and weaknesses.</li>
-<li><strong>Receive solutions</strong>General advice for everyone, then a plan tailored to your own results.</li>
-<li><strong>Get seen</strong>Visibility support to put your brand in front of the right people.</li>
-<li><strong>Find opportunities</strong>Webinars, trainings, grants and scholarships matched to you.</li>
-</ol>
-</div>
-</section>
+  <main class="wrap">
+    <!-- RESPONSES -->
+    <section id="respView" class="card">
+      <h2>Client responses</h2>
+      <p class="sub" id="respCount">Loading…</p>
+      <div class="bar">
+        <input type="search" id="q" placeholder="Search name, business, city…" aria-label="Search responses">
+        <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option></select>
+        <button class="btn volt" id="csvBtn">Download CSV</button>
+        <button class="btn ghost" id="refreshBtn">Refresh</button>
+      </div>
+      <div class="err" id="respErr" hidden></div>
+      <div class="tablewrap" id="tableWrap"></div>
+    </section>
 
-<section id="offer">
-<div class="wrap">
-<h2>What you get</h2>
-<p class="lead">Start free in the community, then add what your business needs.</p>
-<div class="grid g3">
-<div class="card"><span class="tag">Free</span><h3>Adtrepreneur Community</h3><p>Tips, shout-outs and general solutions shared with all members.</p></div>
-<div class="card"><h3>Business Check-up</h3><p>A short SWOT-based review of your business, with a 30-day action list.</p></div>
-<div class="card"><h3>Visibility Boost</h3><p>A brand starter kit, a feature on our channels and a four-week content plan.</p></div>
-<div class="card"><h3>Opportunity Desk</h3><p>Vetted webinars, trainings, grants and scholarships sent to you, with one-to-one matching.</p></div>
+    <!-- SWOT -->
+    <section id="swotView" class="card" hidden>
+      <h2>SWOT analysis</h2>
+      <p class="sub">Pick a client. Their form answers appear below. Everything you type saves automatically.</p>
+      <div class="field"><label for="swotClient">Client</label><select id="swotClient"></select></div>
+      <div id="swotBody" hidden>
+        <details class="box" open><summary>From the client form</summary><dl class="facts" id="facts"></dl></details>
+        <div class="field"><label for="extra">Extra information from the team <span class="fine">(optional)</span></label>
+          <textarea id="extra" maxlength="3000" placeholder="Competitors nearby, prices and margins, team size, what you learned on a call."></textarea></div>
+        <div class="row">
+          <button class="btn volt" id="starterBtn">Suggest starter points</button>
+          <button class="btn ghost" id="promptBtn">Copy prompt for Claude</button>
+          <span class="fine" id="status" role="status" aria-live="polite"></span>
+        </div>
+        <details class="box" id="pasteBox"><summary>Paste Claude's reply</summary>
+          <p class="fine" style="margin:8px 0">Paste the prompt into Claude (claude.ai), then paste its JSON reply here.</p>
+          <textarea id="pasteTxt" placeholder='{"strengths":[],"weaknesses":[],"opportunities":[],"threats":[],"summary":""}'></textarea>
+          <div class="row" style="margin-top:8px"><button class="btn sm" id="pasteBtn">Add to SWOT</button><span class="fine" id="pasteErr"></span></div>
+        </details>
+        <div class="quads" id="quads"></div>
+        <div class="field"><label for="focus">Focus first <span class="fine">(optional)</span></label>
+          <textarea id="focus" maxlength="300" placeholder="One sentence on what this client should tackle first."></textarea></div>
+        <div class="row"><button class="btn" id="printBtn">Print / Save as PDF</button><button class="btn ghost" id="saveBtn">Save now</button></div>
+      </div>
+    </section>
+  </main>
 </div>
-</div>
-</section>
 
-<section id="join" class="dark">
-<div class="wrap pilot">
-<div>
-<h2>Join the founding pilot</h2>
-<p class="lead" style="margin-bottom:0">We are starting with a small group of founders so we can learn what helps most. Tell us about your business and we will get back to you.</p>
-</div>
-<div>
-<a class="btn" href="/apply">Apply for a pilot place</a>
-<p class="note" style="margin-top:14px">Places are limited. We will only feature your business with your permission.</p>
-</div>
-</div>
-</section>
+<div id="printArea" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-</main>
+<script src="/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var CFG = window.ADT_CONFIG || {};
+var STATUSES = ['new','contacted','in pilot','done','not a fit'];
+var QUADS = [
+  {key:'strengths', cls:'s', title:'Strengths', sub:'What the business does well (inside).'},
+  {key:'weaknesses', cls:'w', title:'Weaknesses', sub:'What holds it back (inside).'},
+  {key:'opportunities', cls:'o', title:'Opportunities', sub:'What the market offers (outside).'},
+  {key:'threats', cls:'t', title:'Threats', sub:'What could hurt it (outside).'}
+];
+var sb = null, me = '', rows = [], cur = null, sw = null, saveT = null, saving = false, queued = false;
 
-<footer>
-<div class="wrap">
-<div>© ADTREPRENEUR. Be seen. Stay real.</div>
-<div>WhatsApp: <a href="https://wa.me/2347063332167">+234 706 333 2167</a> · <a href="https://wa.me/2348145929196">+234 814 592 9196</a><br>Email: <a href="mailto:adtrepreneur01@gmail.com">adtrepreneur01@gmail.com</a></div>
-</div>
-</footer>
+function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(function(){t.classList.remove('show');},2400); }
+function show(id){ ['setupMsg','loginView','appView'].forEach(function(x){ $(x).hidden = x !== id; }); }
+
+/* ---------- start ---------- */
+if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || !window.supabase){ show('setupMsg'); }
+else {
+  sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  sb.auth.getSession().then(function(r){ gate(r.data && r.data.session); });
+  sb.auth.onAuthStateChange(function(ev, session){ if (ev === 'SIGNED_OUT') gate(null); });
+}
+
+async function gate(session){
+  if (!session){ show('loginView'); return; }
+  me = session.user.email || '';
+  var ok = await loadRows();            // RLS: only staff get rows back without error
+  if (ok === 'denied'){
+    await sb.auth.signOut();
+    show('loginView'); showLoginErr('This account is not on the ADTREPRENEUR staff list.');
+    return;
+  }
+  $('who').textContent = me;
+  show('appView'); tab('resp');
+}
+function showLoginErr(m){ var e=$('loginErr'); e.textContent=m; e.hidden=false; }
+
+$('loginForm').addEventListener('submit', async function(ev){
+  ev.preventDefault(); $('loginErr').hidden = true;
+  var b=$('loginBtn'); b.disabled=true; b.textContent='Signing in…';
+  var r = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  b.disabled=false; b.textContent='Sign in';
+  if (r.error){ showLoginErr('Email or password is not right.'); return; }
+  gate(r.data.session);
+});
+$('outBtn').addEventListener('click', async function(){ await sb.auth.signOut(); rows=[]; cur=null; });
+
+$('tabResp').addEventListener('click', function(){ tab('resp'); });
+$('tabSwot').addEventListener('click', function(){ tab('swot'); });
+function tab(t){
+  $('respView').hidden = t !== 'resp'; $('swotView').hidden = t !== 'swot';
+  $('tabResp').toggleAttribute('aria-current', t==='resp'); $('tabSwot').toggleAttribute('aria-current', t==='swot');
+  if (t==='resp') $('tabResp').setAttribute('aria-current','page'); else $('tabResp').removeAttribute('aria-current');
+  if (t==='swot') $('tabSwot').setAttribute('aria-current','page'); else $('tabSwot').removeAttribute('aria-current');
+  if (t==='swot') fillClients();
+  window.scrollTo(0,0);
+}
+
+/* ---------- data ---------- */
+async function loadRows(){
+  var r = await sb.from('submissions').select('id,ref,created_at,entry,status,notes').order('created_at',{ascending:false}).limit(2000);
+  if (r.error){ $('respErr').textContent = 'Could not load responses: ' + r.error.message; $('respErr').hidden=false; return 'error'; }
+  // A non-staff user gets an empty list, not an error, so double-check with the staff function.
+  var chk = await sb.rpc('is_staff');
+  if (chk.error || chk.data !== true) return 'denied';
+  $('respErr').hidden = true;
+  rows = r.data || []; renderTable(); return 'ok';
+}
+$('refreshBtn').addEventListener('click', async function(){ await loadRows(); toast('Refreshed'); });
+
+function dur(e){ return (e.durationValue!=null && e.durationValue!=='') ? e.durationValue+' '+(e.durationUnit||'') : ''; }
+function chText(e){ return (e.channels||[]).map(function(c){ return c==='Other'&&e.channelsOther?'Other ('+e.channelsOther+')':c; }).join(', '); }
+function chal(e){ var t=(e.challengeTags||[]); return (t.length?t.join(', ')+'. ':'')+(e.challenges||''); }
+function pairs(e){
+  return [["Proprietor's name",e.proprietor],['WhatsApp number',e.whatsapp||'Not provided'],['Email',e.email||'Not provided'],['Business name',e.business],
+    ['CAC number',e.cac||'Not provided'],['What the business sells or does',e.offering||'Not provided'],['Stage',e.stage||'Not provided'],
+    ['State and city',e.location||'Not provided'],['Time in business',dur(e)||'Not provided'],['Where customers find them',chText(e)||'Not provided'],
+    ['Biggest challenges',chal(e)||'Not provided'],['What they want from us',e.wants||'Not provided'],['Social media',e.social||'Not provided'],
+    ['How they heard about us',e.heard||'Not provided'],['Consent to publicity',e.consent==='yes'?'Yes':'No']];
+}
+
+/* ---------- responses table ---------- */
+(function(){ var s=$('statusFilter'); STATUSES.forEach(function(x){ var o=document.createElement('option'); o.value=x; o.textContent=x; s.appendChild(o); }); })();
+$('q').addEventListener('input', renderTable); $('statusFilter').addEventListener('change', renderTable);
+function filtered(){
+  var q=$('q').value.trim().toLowerCase(), st=$('statusFilter').value;
+  return rows.filter(function(r){
+    if (st && r.status!==st) return false;
+    if (!q) return true;
+    var e=r.entry||{}; return [e.proprietor,e.business,e.location,e.email,e.whatsapp,e.offering].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderTable(){
+  var list=filtered(), w=$('tableWrap'); w.textContent='';
+  $('respCount').textContent = rows.length + (rows.length===1?' response':' responses') + (list.length!==rows.length?' · showing '+list.length:'');
+  if (!list.length){
+    var d=document.createElement('div'); d.className='empty';
+    d.innerHTML='<b>'+(rows.length?'No matches':'No responses yet')+'</b>'+(rows.length?'Try a different search.':'Answers appear here as soon as a client submits the form.');
+    w.appendChild(d); return;
+  }
+  var t=document.createElement('table'), th=document.createElement('thead'), hr=document.createElement('tr');
+  ['Received','Proprietor','Business','Location','Stage','Challenges','Status',''].forEach(function(h){ var c=document.createElement('th'); c.textContent=h; hr.appendChild(c); });
+  th.appendChild(hr); t.appendChild(th);
+  var tb=document.createElement('tbody');
+  list.forEach(function(r){
+    var e=r.entry||{}, tr=document.createElement('tr');
+    function cell(txt){ var c=document.createElement('td'); c.textContent=txt; tr.appendChild(c); return c; }
+    cell(new Date(r.created_at).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}));
+    var p=cell(e.proprietor||''); var wa=(e.whatsapp||'').replace(/\D/g,'');
+    if (wa){ p.appendChild(document.createElement('br')); var a=document.createElement('a'); a.textContent=e.whatsapp; a.className='fine';
+      a.href='https://wa.me/'+(wa.indexOf('0')===0?'234'+wa.slice(1):wa); a.target='_blank'; a.rel='noopener'; p.appendChild(a); }
+    var b=cell(e.business||''); if (e.offering){ b.appendChild(document.createElement('br')); var f=document.createElement('span'); f.className='fine'; f.textContent=e.offering.slice(0,90); b.appendChild(f); }
+    cell(e.location||''); cell(e.stage||''); cell(chal(e).slice(0,140));
+    var sc=document.createElement('td'), sel=document.createElement('select'); sel.setAttribute('aria-label','Status for '+(e.business||'client'));
+    STATUSES.forEach(function(s){ var o=document.createElement('option'); o.value=s; o.textContent=s; if (s===r.status) o.selected=true; sel.appendChild(o); });
+    sel.addEventListener('change', async function(){
+      var u=await sb.from('submissions').update({status:sel.value}).eq('id',r.id);
+      if (u.error){ toast('Could not update status'); sel.value=r.status; } else { r.status=sel.value; toast('Status updated'); }
+    });
+    sc.appendChild(sel); tr.appendChild(sc);
+    var ac=document.createElement('td'), bt=document.createElement('button'); bt.className='btn sm ghost'; bt.textContent='SWOT';
+    bt.addEventListener('click', function(){ cur=r.ref; tab('swot'); }); ac.appendChild(bt); tr.appendChild(ac);
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); w.appendChild(t);
+}
+
+/* ---------- CSV ---------- */
+function csvCell(v){
+  v = v==null ? '' : String(v);
+  if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;          // stop spreadsheet formula injection
+  return '"' + v.replace(/"/g,'""') + '"';
+}
+$('csvBtn').addEventListener('click', function(){
+  var list=filtered(); if (!list.length){ toast('Nothing to export'); return; }
+  var head=['Received','Reference','Status','Proprietor','WhatsApp','Email','Business','CAC number','What they sell or do','Stage','Location','Time in business','Where customers find them','Challenges','What they want','Social media','How they heard','Consent to publicity'];
+  var lines=[head.map(csvCell).join(',')];
+  list.forEach(function(r){ var e=r.entry||{};
+    lines.push([new Date(r.created_at).toISOString(),r.ref,r.status,e.proprietor,e.whatsapp,e.email,e.business,e.cac,e.offering,e.stage,e.location,dur(e),chText(e),chal(e),e.wants,e.social,e.heard,e.consent==='yes'?'Yes':'No'].map(csvCell).join(',')); });
+  var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='adtrepreneur-client-responses-'+new Date().toISOString().slice(0,10)+'.csv';
+  document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500);
+  toast('CSV downloaded');
+});
+
+/* ---------- SWOT ---------- */
+function blank(){ return {strengths:[],weaknesses:[],opportunities:[],threats:[],summary:'',extra:''}; }
+function norm(d){ var b=blank(); if (!d) return b; QUADS.forEach(function(q){ b[q.key]=Array.isArray(d[q.key])?d[q.key].map(String):[]; }); b.summary=String(d.summary||''); b.extra=String(d.extra||''); return b; }
+function fillClients(){
+  var s=$('swotClient'); s.textContent='';
+  var o0=document.createElement('option'); o0.value=''; o0.textContent=rows.length?'Choose a client…':'No clients yet'; s.appendChild(o0);
+  rows.forEach(function(r){ var o=document.createElement('option'); o.value=r.ref; o.textContent=(r.entry.business||'?')+' · '+(r.entry.proprietor||''); s.appendChild(o); });
+  if (cur){ s.value=cur; pick(cur); } else if (!s.value){ $('swotBody').hidden=true; }
+}
+$('swotClient').addEventListener('change', function(){ flush(); cur=this.value; pick(cur); });
+async function pick(ref){
+  var r=rows.filter(function(x){return x.ref===ref;})[0];
+  if (!r){ $('swotBody').hidden=true; return; }
+  sw={ref:ref,row:r,data:blank()}; $('swotBody').hidden=false; status(''); render();
+  var g=await sb.from('swots').select('data').eq('ref',ref).maybeSingle();
+  if (!sw||sw.ref!==ref) return;
+  if (g.error){ status('Could not load a saved analysis. New points will still save.'); return; }
+  if (g.data){ sw.data=norm(g.data.data); render(); status('Loaded the saved analysis.'); }
+}
+function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
+function status(m){ $('status').textContent=m; }
+function render(){
+  var dl=$('facts'); dl.textContent='';
+  pairs(sw.row.entry).forEach(function(p){ if (p[0]==='Consent to publicity') return;
+    var w=document.createElement('div'), dt=document.createElement('dt'), dd=document.createElement('dd'); dt.textContent=p[0]; dd.textContent=p[1]; w.appendChild(dt); w.appendChild(dd); dl.appendChild(w); });
+  $('extra').value=sw.data.extra; $('focus').value=sw.data.summary;
+  var g=$('quads'); g.textContent='';
+  QUADS.forEach(function(q){
+    var sec=document.createElement('section'); sec.className='quad '+q.cls;
+    var h=document.createElement('h3'); h.textContent=q.title; sec.appendChild(h);
+    var f=document.createElement('p'); f.className='fine'; f.textContent=q.sub; sec.appendChild(f);
+    var ul=document.createElement('ul');
+    sw.data[q.key].forEach(function(txt,i){
+      var li=document.createElement('li'), ta=document.createElement('textarea'); ta.value=txt; ta.maxLength=240; ta.setAttribute('aria-label',q.title+' point '+(i+1));
+      ta.addEventListener('input',function(){ sw.data[q.key][i]=ta.value; grow(ta); queue(); });
+      setTimeout(function(){ grow(ta); },0);
+      var x=document.createElement('button'); x.type='button'; x.className='x'; x.textContent='×'; x.setAttribute('aria-label','Remove point');
+      x.addEventListener('click',function(){ sw.data[q.key].splice(i,1); render(); queue(); });
+      li.appendChild(ta); li.appendChild(x); ul.appendChild(li); });
+    sec.appendChild(ul);
+    var a=document.createElement('button'); a.type='button'; a.className='add'; a.textContent='+ Add a point';
+    a.addEventListener('click',function(){ sw.data[q.key].push(''); render(); var t=$('quads').querySelectorAll('.'+q.cls+' textarea'); if (t.length) t[t.length-1].focus(); });
+    sec.appendChild(a); g.appendChild(sec);
+  });
+}
+$('extra').addEventListener('input',function(){ if (sw){ sw.data.extra=this.value; queue(); } });
+$('focus').addEventListener('input',function(){ if (sw){ sw.data.summary=this.value; queue(); } });
+
+/* autosave */
+function queue(){ if (!sw) return; status('Unsaved changes'); clearTimeout(saveT); saveT=setTimeout(flush,1200); }
+async function flush(){
+  clearTimeout(saveT); if (!sw) return;
+  if (saving){ queued=true; return; }
+  saving=true; var s=sw;
+  var body={ref:s.ref,client_name:String(s.row.entry.business||''),data:JSON.parse(JSON.stringify(s.data)),updated_at:new Date().toISOString(),updated_by:me};
+  var r=await sb.from('swots').upsert(body,{onConflict:'ref'});
+  saving=false;
+  if (sw&&sw.ref===s.ref) status(r.error?'Could not save. Your points are still on screen.':'Saved');
+  if (queued){ queued=false; flush(); }
+}
+$('saveBtn').addEventListener('click',function(){ flush(); toast('Saving'); });
+
+/* starter points from the form answers (rule based, a head start only) */
+var CH={
+  'Funding':['Limited funding restricts how fast the business can grow.','Little room to pay for ads or equipment.'],
+  'Finding customers':['Customers are hard to find, so sales depend on a small circle.'],
+  'Marketing & visibility':['Low visibility: few people outside the owner’s network know the business exists.'],
+  'Pricing':['Unsure how to price, which can hurt margins or put buyers off.'],
+  'Hiring & team':['Thin team: the owner carries too many jobs alone.'],
+  'Operations':['Day-to-day operations take time away from selling.'],
+  'Record keeping':['Weak records make it hard to see profit or prove results.'],
+  'Power & logistics':['Power cuts and delivery costs push up costs and delay orders.'],
+  'Registration & compliance':['Registration and compliance gaps limit access to bigger clients and funding.']
+};
+$('starterBtn').addEventListener('click',function(){
+  if (!sw) return; var e=sw.row.entry, d=sw.data, added=0;
+  function add(k,t){ if (t && d[k].indexOf(t)<0){ d[k].push(t); added++; } }
+  if (e.cac) add('strengths','Registered with CAC ('+e.cac+'), which builds trust with customers and partners.');
+  else add('weaknesses','Not yet registered with CAC, which limits access to bigger clients, banks and grants.');
+  if (e.durationValue!=null){ var yrs=e.durationUnit==='months'?e.durationValue/12:e.durationValue;
+    if (yrs>=2) add('strengths','Has stayed in business for '+dur(e)+', so the offer has proven some demand.');
+    else add('weaknesses','Young business ('+dur(e)+'): a small track record and customer base.'); }
+  if ((e.channels||[]).length>=3) add('strengths','Reaches customers through several channels ('+chText(e)+').');
+  else if ((e.channels||[]).length<=1) add('weaknesses','Relies on very few ways of reaching customers.');
+  if (e.social) add('strengths','Already has a social media presence to build on ('+e.social+').');
+  else add('weaknesses','No social media presence listed, so customers cannot find proof online.');
+  (e.challengeTags||[]).forEach(function(t){ (CH[t]||[]).forEach(function(x){ add('weaknesses',x); }); });
+  add('opportunities','Many Nigerians discover and buy through Instagram, WhatsApp and TikTok, so regular proof posts can bring in new buyers.');
+  add('opportunities','Student and youth markets in '+(e.location||'the city')+' reward businesses that look credible and reply fast.');
+  if (e.consent==='yes') add('opportunities','Agreed to be featured publicly, which gives free visibility through ADTREPRENEUR channels.');
+  add('threats','Many similar sellers on social media compete on price, so unknown brands get ignored.');
+  add('threats','Rising costs, naira swings and unreliable power can squeeze margins quickly.');
+  render(); queue(); status(added?'Added '+added+' starter points. Edit them with what you know.':'Nothing new to add.');
+});
+
+/* prompt for Claude + paste back */
+function promptText(){
+  var e=sw.row.entry;
+  var facts=pairs(e).filter(function(p){return p[0]!=='Consent to publicity';}).map(function(p){return p[0]+': '+p[1];}).join('\n');
+  return ['You are a small-business advisor at ADTREPRENEUR, a Nigerian company that helps young businesses get seen and grow. Write a SWOT analysis for the client below.','',
+  'Rules:','- Ground every point in the client details or the extra notes. Do not invent facts, figures, prices or competitors.',
+  '- Strengths and Weaknesses are about the business itself. Opportunities and Threats are about its market and surroundings, including Nigerian conditions where they apply.',
+  '- 3 to 5 points per quadrant. Each point is one plain sentence under 140 characters.',
+  '- "summary" is one sentence under 220 characters naming what the client should tackle first.',
+  '- Reply with JSON only: {"strengths":[],"weaknesses":[],"opportunities":[],"threats":[],"summary":""}','',
+  'Client details:',facts,'','Extra notes from the ADTREPRENEUR team:',(sw.data.extra||'').trim()||'None.'].join('\n');
+}
+$('promptBtn').addEventListener('click',function(){
+  if (!sw) return; var t=promptText();
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){ toast('Prompt copied. Paste it into Claude.'); $('pasteBox').open=true; },
+    function(){ $('pasteBox').open=true; $('pasteTxt').value=t; $('pasteTxt').select(); toast('Copy the text in the box'); });
+});
+$('pasteBtn').addEventListener('click',function(){
+  if (!sw) return; $('pasteErr').textContent='';
+  var raw=$('pasteTxt').value.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'').trim(), o;
+  try{ o=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1)); }catch(e){ $('pasteErr').textContent='That is not valid JSON. Ask Claude to reply with JSON only.'; return; }
+  var got=0; QUADS.forEach(function(q){ var l=Array.isArray(o[q.key])?o[q.key]:[]; l.forEach(function(s){ s=String(s).trim().slice(0,240); if (s){ sw.data[q.key].push(s); got++; } }); });
+  if (typeof o.summary==='string' && o.summary.trim() && !sw.data.summary) sw.data.summary=o.summary.trim().slice(0,300);
+  if (!got){ $('pasteErr').textContent='No points found in that reply.'; return; }
+  $('pasteTxt').value=''; render(); queue(); toast('Added '+got+(got===1?' point':' points'));
+});
+
+/* print / PDF */
+$('printBtn').addEventListener('click',function(){
+  if (!sw) return; flush();
+  var e=sw.row.entry, p=$('printArea'); p.textContent='';
+  function el(tag,txt,cls){ var n=document.createElement(tag); if (txt!=null) n.textContent=txt; if (cls) n.className=cls; return n; }
+  p.appendChild(el('h1','SWOT analysis: '+(e.business||'')));
+  p.appendChild(el('div',(e.proprietor||'')+' · '+(e.location||'')+' · '+(e.stage||'')+' · Prepared '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),'meta'));
+  var g=el('div',null,'pg');
+  QUADS.forEach(function(q){ var b=el('div',null,'pq'); b.appendChild(el('h2',q.title)); var ul=el('ul');
+    sw.data[q.key].filter(function(s){return s.trim();}).forEach(function(s){ ul.appendChild(el('li',s)); }); b.appendChild(ul); g.appendChild(b); });
+  p.appendChild(g);
+  if (sw.data.summary.trim()){ var f=el('div',null,'focus'); f.appendChild(el('b','Focus first: ')); f.appendChild(document.createTextNode(sw.data.summary)); p.appendChild(f); }
+  p.appendChild(el('div','ADTREPRENEUR · Be seen. Stay real. · adtrepreneur01@gmail.com','ft'));
+  window.print();
+});
+window.addEventListener('beforeunload',function(){ flush(); });
+})();
+</script>
 </body>
 </html>
